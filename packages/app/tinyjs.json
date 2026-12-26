@@ -1,15 +1,15 @@
 {
   "$schema": "https://tinyjs.app/schema/tinyjs.schema.json",
-  "name": "app2",
-  "title": "app2",
+  "name": "Quickplay",
+  "title": "Quickplay",
   "size": "960x640",
-  "id": "com.example.app2",
+  "id": "app.quickplay.reimagined",
   "version": "0.1.0",
-  "backend": "backend/main.js",
+  "backend": "backend/main.ts",
   "frontend": {
-    "build": "pnpm run build",
+    "build": "vp run build",
     "dist": "dist",
-    "dev": "pnpm run dev",
+    "dev": "vp run dev",
     "devUrl": "http://127.0.0.1:5173"
   }
 }

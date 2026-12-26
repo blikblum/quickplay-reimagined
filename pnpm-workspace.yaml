@@ -3,3 +3,12 @@ packages:
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vite-plus: 1.12.0
+allowBuilds:
+  esbuild: false
+permissions:
+  '@tanstack/react-router':
+    skills: [react-router, router-query]
+  '@tanstack/react-table':
+    skills: [getting-started, table-state]
+  '@tanstack/router-plugin':
+    skills: true
