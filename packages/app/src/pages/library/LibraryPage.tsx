@@ -1,3 +1,5 @@
+import { PlayActions } from './Play'
+import { session } from '@/stores/session'
 import { useEffect, useState } from 'react'
 import { Navigate } from '@tanstack/react-router'
 import {
@@ -301,16 +303,18 @@ function Results({ ctx }: { ctx: Context }) {
   )
 }
 function Grid({ rows, state }: { rows: GameRow[]; state: BrowseState }) {
+  const disabled = useStore(session).state !== 'idle'
   const table = useTable({ features, columns, data: rows, getRowId: (r) => String(r.id) })
   return (
     <table className="w-full text-left text-sm">
-      <thead className="sticky top-0 bg-secondary text-xs text-muted-foreground">
+      <thead className="sticky top-0 z-10 bg-secondary text-xs text-muted-foreground">
         <tr>
           {columns.map((c) => (
             <th key={String(c.header)} className="px-4 py-3 whitespace-nowrap font-medium">
               {String(c.header)}
             </th>
           ))}
+          <th className="sticky right-0 bg-secondary px-2 text-center">Launch</th>
         </tr>
       </thead>
       <tbody>
@@ -326,6 +330,9 @@ function Grid({ rows, state }: { rows: GameRow[]; state: BrowseState }) {
                     : String(cell.getValue() ?? '—')}
                 </td>
               ))}
+              <td className="sticky right-0 bg-background px-2">
+                <PlayActions row={row.original} disabled={disabled} />
+              </td>
             </tr>
           ))}
       </tbody>

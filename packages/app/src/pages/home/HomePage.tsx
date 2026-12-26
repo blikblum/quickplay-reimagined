@@ -1,3 +1,4 @@
+import { LaunchSetup } from './LaunchSetup'
 import { categories } from '@/views'
 import { useEffect, useState } from 'react'
 import {
@@ -133,6 +134,9 @@ export function HomePage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-5">
+              {desktop && active && (
+                <LaunchSetup key={active.id} system={active.id} systems={systems} />
+              )}
               {!active.catalogs.length && (
                 <label className="text-sm">
                   View category{' '}

@@ -1,3 +1,4 @@
+import { checkLaunch } from './launch.smoke'
 import { checkViews, checkPagination } from './views.smoke'
 import { Views } from './views'
 import { LibraryDB } from './library'
@@ -117,16 +118,28 @@ check(
 )
 checkViews(db, system, check)
 checkPagination()
+await checkLaunch(db, path, check)
 db.db.close()
 const reopened = new LibraryDB(path + '/test.sqlite')
 check(reopened.list().folders.length === 6, 'restart')
+check(reopened.all('select * from version_overrides').length === 1, 'persist override')
 check(reopened.all('pragma foreign_key_check').length === 0, 'foreign keys')
 check(new Views(reopened).list().active !== 'system', 'restore view')
+const downgrade =
+  'drop table version_overrides;drop table system_profiles;drop table launch_profiles;drop table emulator_installations;pragma user_version=3;'
+reopened.db.exec(downgrade)
+reopened.db.close()
+const migrated = new LibraryDB(path + '/test.sqlite')
+check(
+  migrated.all('pragma user_version')[0].user_version === 4 && migrated.list().folders.length === 6,
+  'v3 upgrade',
+)
+migrated.db.exec(downgrade)
 // Recreate the v2 schema with the populated library and upgrade offline.
-reopened.db.exec(
+migrated.db.exec(
   'drop table version_fields; drop table version_info; drop index sources_version;drop table preferences; drop table saved_views;alter table systems drop column category;pragma user_version=2',
 )
-reopened.db.close()
+migrated.db.close()
 const upgraded = new LibraryDB(path + '/test.sqlite')
 checkViews(upgraded, system, check)
 upgraded.db.close()

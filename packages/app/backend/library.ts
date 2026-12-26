@@ -1,3 +1,4 @@
+import { launchSchema } from './launch'
 import { migrateViews, indexVersion } from './views'
 import { Database } from 'tjs:sqlite'
 import { custom, presets, type Folder, type System } from '../src/library'
@@ -46,11 +47,12 @@ export class LibraryDB {
     const db = (this.db = new Database(path))
     db.exec('PRAGMA foreign_keys=ON')
     const version = this.all('pragma user_version')[0].user_version
-    if (version > 3) throw Error('This library requires a newer Quickplay version')
+    if (version > 4) throw Error('This library requires a newer Quickplay version')
     db.transaction(() => {
       if (version < 1) db.exec(schema)
       if (version < 2) db.exec(indexes)
       if (version < 3) migrateViews(this)
+      if (version < 4) db.exec(launchSchema)
     })()
     db.transaction(() => {
       for (const s of presets)
@@ -256,7 +258,8 @@ on conflict(folder,name,member,occurrence) do update set missing=0,size=excluded
           )
         for (const [f, m] of matches) {
           const file = ids.get(f)!
-          this.saveMatch(file, f, m, system, lookup.years, pending)
+          if (this.saveMatch(file, f, m, system, lookup.years, pending))
+            errors.push('Review emulator choice after rematching ' + f.name)
         }
       })()
     } catch (err) {
@@ -343,5 +346,10 @@ on conflict(game,identity) do update set details=excluded.details,region=exclude
       JSON.stringify(info),
     )
     indexVersion(this, version)
+    return (
+      old &&
+      old.id !== version &&
+      this.all('select 1 from version_overrides where version=?', old.id).length
+    )
   }
 }

@@ -1,3 +1,5 @@
+import { launchApi } from './launch-api'
+export { onBeforeQuit } from './launch-api'
 import { Views } from './views'
 import type { BrowseRequest } from '../src/views'
 import { LibraryDB } from './library'
@@ -26,6 +28,7 @@ function schedule(db: LibraryDB, id: number, app: TinyApp) {
     })
 }
 export const api = {
+  ...launchApi(library),
   async viewState(_: unknown, app: TinyApp) {
     return new Views(await library(app)).list()
   },
