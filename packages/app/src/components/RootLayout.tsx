@@ -1,5 +1,5 @@
-import { Outlet } from "@tanstack/react-router";
-import { Gamepad2 } from "lucide-react";
+import { Outlet } from '@tanstack/react-router'
+import { Gamepad2 } from 'lucide-react'
 export function RootLayout() {
   return (
     <div className="min-h-screen bg-muted/50">
@@ -16,5 +16,5 @@ export function RootLayout() {
         <Outlet />
       </main>
     </div>
-  );
+  )
 }

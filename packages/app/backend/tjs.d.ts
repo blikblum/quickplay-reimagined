@@ -36,50 +36,50 @@ declare namespace tjs {
    *
    * @category System
    */
-  const args: readonly string[];
+  const args: readonly string[]
 
   /**
    * @category Process
    */
   type Signal =
-    | "SIGHUP"
-    | "SIGINT"
-    | "SIGQUIT"
-    | "SIGILL"
-    | "SIGTRAP"
-    | "SIGABRT"
-    | "SIGBUS"
-    | "SIGFPE"
-    | "SIGKILL"
-    | "SIGUSR1"
-    | "SIGSEGV"
-    | "SIGUSR2"
-    | "SIGPIPE"
-    | "SIGALRM"
-    | "SIGTERM"
-    | "SIGSTKFLT"
-    | "SIGCHLD"
-    | "SIGCONT"
-    | "SIGSTOP"
-    | "SIGTSTP"
-    | "SIGTTIN"
-    | "SIGTTOU"
-    | "SIGURG"
-    | "SIGXCPU"
-    | "SIGXFSZ"
-    | "SIGVTALRM"
-    | "SIGPROF"
-    | "SIGWINCH"
-    | "SIGPOLL"
-    | "SIGPWR"
-    | "SIGSYS";
+    | 'SIGHUP'
+    | 'SIGINT'
+    | 'SIGQUIT'
+    | 'SIGILL'
+    | 'SIGTRAP'
+    | 'SIGABRT'
+    | 'SIGBUS'
+    | 'SIGFPE'
+    | 'SIGKILL'
+    | 'SIGUSR1'
+    | 'SIGSEGV'
+    | 'SIGUSR2'
+    | 'SIGPIPE'
+    | 'SIGALRM'
+    | 'SIGTERM'
+    | 'SIGSTKFLT'
+    | 'SIGCHLD'
+    | 'SIGCONT'
+    | 'SIGSTOP'
+    | 'SIGTSTP'
+    | 'SIGTTIN'
+    | 'SIGTTOU'
+    | 'SIGURG'
+    | 'SIGXCPU'
+    | 'SIGXFSZ'
+    | 'SIGVTALRM'
+    | 'SIGPROF'
+    | 'SIGWINCH'
+    | 'SIGPOLL'
+    | 'SIGPWR'
+    | 'SIGSYS'
 
   /**
    * Signal listener function.
    *
    * @category Process
    */
-  type SignalListener = () => void;
+  type SignalListener = () => void
 
   /**
    * Registers a listener for the given signal.
@@ -92,7 +92,7 @@ declare namespace tjs {
    * @param sig Which signal to register a listener for.
    * @param listener Listener function.
    */
-  function addSignalListener(sig: Signal, listener: SignalListener): void;
+  function addSignalListener(sig: Signal, listener: SignalListener): void
 
   /**
    * Un-registers a listener for the given signal.
@@ -105,7 +105,7 @@ declare namespace tjs {
    * @param sig Which signal to un-register a listener for.
    * @param listener Listener function.
    */
-  function removeSignalListener(sig: Signal, listener: SignalListener): void;
+  function removeSignalListener(sig: Signal, listener: SignalListener): void
 
   /**
    * Send a signal to a process.
@@ -114,12 +114,12 @@ declare namespace tjs {
    * @param pid The pid of the process to send a signal to.
    * @param sig The name of the signal to send. Defaults to "SIGTERM".
    */
-  function kill(pid: number, sig?: Signal): void;
+  function kill(pid: number, sig?: Signal): void
 
   /**
    * @category Engine
    */
-  type CompiledCode = unknown;
+  type CompiledCode = unknown
 
   /**
    * @namespace
@@ -132,7 +132,7 @@ declare namespace tjs {
      * @param code The code to be compiled.
      * @returns The compiled code.
      */
-    compile: (code: Uint8Array) => CompiledCode;
+    compile: (code: Uint8Array) => CompiledCode
 
     /**
      * Serializes the compiled code into something that can be easily written to a file.
@@ -140,7 +140,7 @@ declare namespace tjs {
      * @param compiledCode The compiled code that needs to be serialized.
      * @returns Serialized bytecode.
      */
-    serialize: (compiledCode: CompiledCode) => Uint8Array;
+    serialize: (compiledCode: CompiledCode) => Uint8Array
 
     /**
      * Deserializes the given bytecode.
@@ -148,7 +148,7 @@ declare namespace tjs {
      * @param bytes The serialized bytecode.
      * @returns The de-serialized code.
      */
-    deserialize: (bytes: Uint8Array) => CompiledCode;
+    deserialize: (bytes: Uint8Array) => CompiledCode
 
     /**
      * Executes the given compiled code.
@@ -156,7 +156,7 @@ declare namespace tjs {
      * @param code Pre-compiled code that needs to be executed.
      * @returns A `Promise` resolving to the value returned by the code, if any.
      */
-    evalBytecode: (code: CompiledCode) => Promise<unknown>;
+    evalBytecode: (code: CompiledCode) => Promise<unknown>
 
     /**
      * Management for the garbage collection.
@@ -165,31 +165,31 @@ declare namespace tjs {
       /**
        * Force garbage collection now.
        */
-      run: () => void;
+      run: () => void
 
       /**
        * Enables / disables automatic garbage collection.
        */
-      enabled: boolean;
+      enabled: boolean
 
       /**
        * Sets / gets the threshold (in bytes) for automatic garbage collection.
        */
-      threshold: number;
-    };
+      threshold: number
+    }
 
     /**
      * Versions of all included libraries and txiki.js itself.
      */
     readonly versions: {
-      readonly quickjs: string;
-      readonly tjs: string;
-      readonly uv: string;
-      readonly lws: string;
-      readonly wamr: string;
-      readonly sqlite3: string;
-      readonly mimalloc?: number;
-    };
+      readonly quickjs: string
+      readonly tjs: string
+      readonly uv: string
+      readonly lws: string
+      readonly wamr: string
+      readonly sqlite3: string
+      readonly mimalloc?: number
+    }
 
     /**
      * Build-time feature flags reflecting the CMake options the binary
@@ -199,24 +199,24 @@ declare namespace tjs {
      * `localStorage`).
      */
     readonly features: {
-      readonly wasm: boolean;
-      readonly sqlite: boolean;
-    };
-  };
+      readonly wasm: boolean
+      readonly sqlite: boolean
+    }
+  }
 
   /**
    * The txiki.js version.
    *
    * @category System
    */
-  const version: string;
+  const version: string
 
   /**
    * Full path to the txiki.js running executable.
    *
    * @category System
    */
-  const exePath: string;
+  const exePath: string
 
   /**
    * Object containing environment variables.
@@ -225,21 +225,21 @@ declare namespace tjs {
    *
    * @category System
    */
-  type Environment = { [index: string]: string };
+  type Environment = { [index: string]: string }
 
   /**
    * System environment variables.
    *
    * @category System
    */
-  const env: Environment;
+  const env: Environment
 
   /**
    * Current system host name.
    *
    * @category System
    */
-  const hostName: string;
+  const hostName: string
 
   /**
    * Exit the current running program.
@@ -247,21 +247,21 @@ declare namespace tjs {
    * @category Process
    * @param code Program exit code.
    */
-  function exit(code: number): never;
+  function exit(code: number): never
 
   /**
    * Changes the current working directory.
    *
    * @category System
    */
-  function chdir(dir: string): void;
+  function chdir(dir: string): void
 
   /**
    * Current working directory.
    *
    * @category System
    */
-  const cwd: string;
+  const cwd: string
 
   /**
    * Result type for {@link lookup}.
@@ -270,9 +270,9 @@ declare namespace tjs {
    */
   interface Addr {
     /** Numeric address family (`AF_INET` for IPv4, `AF_INET6` for IPv6). */
-    family: number;
+    family: number
     /** The resolved IP address as a string. */
-    ip: string;
+    ip: string
   }
 
   /**
@@ -282,12 +282,12 @@ declare namespace tjs {
     /**
      * Resolve only the given family results.
      */
-    family?: number;
+    family?: number
 
     /**
      * If set to `true` returns all the results, it just returns the first one otherwise (default).
      */
-    all?: boolean;
+    all?: boolean
   }
 
   /**
@@ -297,7 +297,7 @@ declare namespace tjs {
    * @param host Hostname to be looked up.
    * @param options Criteria for selecting the results.
    */
-  function lookup(host: string, options?: LookupOptions): Promise<Addr | Addr[]>;
+  function lookup(host: string, options?: LookupOptions): Promise<Addr | Addr[]>
 
   /**
    * Error type. It mostly encapsulates the libuv errors.
@@ -305,17 +305,17 @@ declare namespace tjs {
    * @category Utilities
    */
   class Error {
-    constructor(errno: number);
+    constructor(errno: number)
 
     /**
      * The system error code as a string. For example `EPERM`.
      */
-    code: string;
+    code: string
 
     /**
      * The error string representation in the form `code: description`.
      */
-    message: string;
+    message: string
   }
 
   /**
@@ -324,7 +324,7 @@ declare namespace tjs {
    * @category Filesystem
    * @param path Path to convert.
    */
-  function realPath(path: string): Promise<string>;
+  function realPath(path: string): Promise<string>
 
   /**
    * Renames the given path.
@@ -333,7 +333,7 @@ declare namespace tjs {
    * @param path Current path.
    * @param newPath New desired path name.
    */
-  function rename(path: string, newPath: string): Promise<void>;
+  function rename(path: string, newPath: string): Promise<void>
 
   /**
    * Create a unique temporary directory. The given template must end in XXXXXX, and the Xs will
@@ -346,7 +346,7 @@ declare namespace tjs {
    * @category Filesystem
    * @param template Template for the directory.
    */
-  function makeTempDir(template: string): Promise<string>;
+  function makeTempDir(template: string): Promise<string>
 
   /**
    * Create a unique temporary file. The given template must end in XXXXXX, and the Xs will
@@ -355,7 +355,7 @@ declare namespace tjs {
    * @category Filesystem
    * @param template Template for the file name.
    */
-  function makeTempFile(template: string): Promise<FileHandle>;
+  function makeTempFile(template: string): Promise<FileHandle>
 
   /**
    * @category Filesystem
@@ -368,7 +368,7 @@ declare namespace tjs {
      * @param buffer Buffer to read data into.
      * @param offset Offset in the file to read from.
      */
-    read(buffer: Uint8Array, offset?: number): Promise<number | null>;
+    read(buffer: Uint8Array, offset?: number): Promise<number | null>
 
     /**
      * Writes data from the given buffer at the given file offset. Returns
@@ -377,7 +377,7 @@ declare namespace tjs {
      * @param buffer Buffer to write.
      * @param offset Offset in the file to write to.
      */
-    write(buffer: Uint8Array, offset?: number): Promise<number>;
+    write(buffer: Uint8Array, offset?: number): Promise<number>
 
     /**
      * Closes the file. Idempotent: closing an already-closed handle
@@ -387,30 +387,30 @@ declare namespace tjs {
      * `await using f = await tjs.open(...)` closes the handle at scope
      * exit.
      */
-    close(): Promise<void>;
+    close(): Promise<void>
 
     /**
      * Get the file status information.
      * See [stat(2)](https://man7.org/linux/man-pages/man2/lstat.2.html)
      */
-    stat(): Promise<StatResult>;
+    stat(): Promise<StatResult>
 
     /**
      * Truncates the file to the given length.
      *
      * @param offset Length to truncate the file to.
      */
-    truncate(offset?: number): Promise<void>;
+    truncate(offset?: number): Promise<void>
 
     /**
      * See [fdatasync(2)](https://man7.org/linux/man-pages/man2/fdatasync.2.html)
      */
-    datasync(): Promise<void>;
+    datasync(): Promise<void>
 
     /**
      * See [fsync(2)](https://man7.org/linux/man-pages/man2/fdatasync.2.html)
      */
-    sync(): Promise<void>;
+    sync(): Promise<void>
 
     /**
      * Change permissions of the file.
@@ -418,7 +418,7 @@ declare namespace tjs {
      *
      * @param mode The file mode consisting of permission, suid, sgid, and sticky bits.
      */
-    chmod(mode: number): Promise<void>;
+    chmod(mode: number): Promise<void>
 
     /**
      * Change the access and modification time of the file.
@@ -427,42 +427,42 @@ declare namespace tjs {
      * @param atime The new file access time.
      * @param mtime The new file modification time.
      */
-    utime(atime: Date, mtime: Date): Promise<void>;
+    utime(atime: Date, mtime: Date): Promise<void>
 
     /**
      * The file path.
      */
-    path: string;
+    path: string
 
-    readable: ReadableStream<Uint8Array>;
-    writable: WritableStream<Uint8Array>;
+    readable: ReadableStream<Uint8Array>
+    writable: WritableStream<Uint8Array>
   }
 
   /**
    * @category Filesystem
    */
   interface StatResult {
-    dev: number;
-    mode: number;
-    nlink: number;
-    uid: number;
-    gid: number;
-    rdev: number;
-    ino: number;
-    size: number;
-    blksize: number;
-    blocks: number;
-    atim: Date;
-    mtim: Date;
-    ctim: Date;
-    birthtim: Date;
-    isBlockDevice: boolean;
-    isCharacterDevice: boolean;
-    isDirectory: boolean;
-    isFIFO: boolean;
-    isFile: boolean;
-    isSocket: boolean;
-    isSymbolicLink: boolean;
+    dev: number
+    mode: number
+    nlink: number
+    uid: number
+    gid: number
+    rdev: number
+    ino: number
+    size: number
+    blksize: number
+    blocks: number
+    atim: Date
+    mtim: Date
+    ctim: Date
+    birthtim: Date
+    isBlockDevice: boolean
+    isCharacterDevice: boolean
+    isDirectory: boolean
+    isFIFO: boolean
+    isFile: boolean
+    isSocket: boolean
+    isSymbolicLink: boolean
   }
 
   /**
@@ -472,7 +472,7 @@ declare namespace tjs {
    * @category Filesystem
    * @param path Path to the file.
    */
-  function stat(path: string): Promise<StatResult>;
+  function stat(path: string): Promise<StatResult>
 
   /**
    * Gets file status information. If the path is a link it returns information
@@ -482,19 +482,19 @@ declare namespace tjs {
    * @category Filesystem
    * @param path Path to the file.
    */
-  function lstat(path: string): Promise<StatResult>;
+  function lstat(path: string): Promise<StatResult>
 
   /**
    * @category Filesystem
    */
   interface StatFsResult {
-    type: number;
-    bsize: number;
-    blocks: number;
-    bfree: number;
-    bavail: number;
-    files: number;
-    ffree: number;
+    type: number
+    bsize: number
+    blocks: number
+    bfree: number
+    bavail: number
+    files: number
+    ffree: number
   }
 
   /**
@@ -504,7 +504,7 @@ declare namespace tjs {
    * @category Filesystem
    * @param path Path to the mount point.
    */
-  function statFs(path: string): Promise<StatFsResult>;
+  function statFs(path: string): Promise<StatFsResult>
 
   /**
    * Change permissions of a file.
@@ -514,7 +514,7 @@ declare namespace tjs {
    * @param path Path to the file.
    * @param mode The file mode consisting of permission, suid, sgid, and sticky bits.
    */
-  function chmod(path: string, mode: number): Promise<void>;
+  function chmod(path: string, mode: number): Promise<void>
 
   /**
    * Change the ownership of a file.
@@ -525,7 +525,7 @@ declare namespace tjs {
    * @param owner The uid to change the file's owner to.
    * @param group The gid to change the file's group to.
    */
-  function chown(path: string, owner: number, group: number): Promise<void>;
+  function chown(path: string, owner: number, group: number): Promise<void>
 
   /**
    * Change the ownership of a file. If the path is a link it changes
@@ -537,7 +537,7 @@ declare namespace tjs {
    * @param owner The uid to change the file's owner to.
    * @param group The gid to change the file's group to.
    */
-  function lchown(path: string, owner: number, group: number): Promise<void>;
+  function lchown(path: string, owner: number, group: number): Promise<void>
 
   /**
    * Change the access and modification time of a file.
@@ -548,7 +548,7 @@ declare namespace tjs {
    * @param atime The new file access time.
    * @param mtime The new file modification time.
    */
-  function utime(path: string, atime: Date, mtime: Date): Promise<void>;
+  function utime(path: string, atime: Date, mtime: Date): Promise<void>
 
   /**
    * Change the access and modification time of a file. If the path is a link it changes
@@ -560,7 +560,7 @@ declare namespace tjs {
    * @param atime The new file access time.
    * @param mtime The new file modification time.
    */
-  function lutime(path: string, atime: Date, mtime: Date): Promise<void>;
+  function lutime(path: string, atime: Date, mtime: Date): Promise<void>
 
   /**
    * Opens the file at the given path. Opening flags:
@@ -580,16 +580,16 @@ declare namespace tjs {
    * @param flags Flags with which to open the file.
    * @param mode File mode bits applied if the file is created. Defaults to `0o666`.
    */
-  function open(path: string, flags: string, mode?: number): Promise<FileHandle>;
+  function open(path: string, flags: string, mode?: number): Promise<FileHandle>
 
   /**
    * @category Filesystem
    */
   interface MakeDirOptions {
     /** The file mode for the new directory. Defaults to `0o777`. */
-    mode?: number;
+    mode?: number
     /** Whether the directories will be created recursively or not. Default to `false`. */
-    recursive?: boolean;
+    recursive?: boolean
   }
 
   /**
@@ -599,7 +599,7 @@ declare namespace tjs {
    * @param path The path to of the directory to be created.
    * @param options Options for making the directory.
    */
-  function makeDir(path: string, options?: MakeDirOptions): Promise<void>;
+  function makeDir(path: string, options?: MakeDirOptions): Promise<void>
 
   /**
    * Copies the source file into the target.
@@ -608,20 +608,20 @@ declare namespace tjs {
    * @param path Source path.
    * @param newPath Target path.
    */
-  function copyFile(path: string, newPath: string): Promise<void>;
+  function copyFile(path: string, newPath: string): Promise<void>
 
   /**
    * @category Filesystem
    */
   interface DirEnt {
-    name: string;
-    isBlockDevice: boolean;
-    isCharacterDevice: boolean;
-    isDirectory: boolean;
-    isFIFO: boolean;
-    isFile: boolean;
-    isSocket: boolean;
-    isSymbolicLink: boolean;
+    name: string
+    isBlockDevice: boolean
+    isCharacterDevice: boolean
+    isDirectory: boolean
+    isFIFO: boolean
+    isFile: boolean
+    isSocket: boolean
+    isSymbolicLink: boolean
   }
 
   /**
@@ -645,12 +645,12 @@ declare namespace tjs {
      * `await using d = await tjs.readDir(...)` closes the handle at
      * scope exit.
      */
-    close(): Promise<void>;
+    close(): Promise<void>
 
     /**
      * Path of the directory.
      */
-    path: string;
+    path: string
   }
 
   /**
@@ -660,7 +660,7 @@ declare namespace tjs {
    * @category Filesystem
    * @param path Path to the directory.
    */
-  function readDir(path: string): Promise<DirHandle>;
+  function readDir(path: string): Promise<DirHandle>
 
   /**
    * Reads the value of a symbolic link.
@@ -669,7 +669,7 @@ declare namespace tjs {
    * @category Filesystem
    * @param path File path.
    */
-  function readLink(path: string): Promise<string>;
+  function readLink(path: string): Promise<string>
 
   /**
    * Reads the entire contents of a file.
@@ -677,14 +677,14 @@ declare namespace tjs {
    * @category Filesystem
    * @param path File path.
    */
-  function readFile(path: string): Promise<Uint8Array>;
+  function readFile(path: string): Promise<Uint8Array>
 
   /**
    * @category Filesystem
    */
   interface WriteFileOptions {
     /** File mode (permissions) to set when creating the file. Defaults to `0o644`. */
-    mode?: number;
+    mode?: number
   }
 
   /**
@@ -699,16 +699,16 @@ declare namespace tjs {
     path: string,
     data: string | Uint8Array,
     options?: WriteFileOptions,
-  ): Promise<void>;
+  ): Promise<void>
 
   /**
    * @category Filesystem
    */
   interface RemoveOptions {
     /** Amount of times to retry the operation in case it fails. Defaults to 0. */
-    maxRetries?: number;
+    maxRetries?: number
     /** Time (in milliseconds) to wait between retries. Defaults to 100. */
-    retryDelay?: number;
+    retryDelay?: number
   }
 
   /**
@@ -718,7 +718,7 @@ declare namespace tjs {
    * @category Filesystem
    * @param path Path to be removed.
    */
-  function remove(path: string, options?: RemoveOptions): Promise<void>;
+  function remove(path: string, options?: RemoveOptions): Promise<void>
 
   /**
    * Create a hard file link.
@@ -728,14 +728,14 @@ declare namespace tjs {
    * @param path Source file path.
    * @param newPath Target file path.
    */
-  function link(path: string, newPath: string): Promise<void>;
+  function link(path: string, newPath: string): Promise<void>
 
   /**
    * @category Filesystem
    */
   interface SymlinkOptions {
     /** Type of symbolic link to create. Applies to Windows only. */
-    type?: "file" | "directory" | "junction";
+    type?: 'file' | 'directory' | 'junction'
   }
 
   /**
@@ -747,14 +747,14 @@ declare namespace tjs {
    * @param newPath Target file path.
    * @param options Options for specifying the type (Windows only).
    */
-  function symlink(path: string, newPath: string, options?: SymlinkOptions): Promise<void>;
+  function symlink(path: string, newPath: string, options?: SymlinkOptions): Promise<void>
 
   /**
    * File watch event handler function.
    *
    * @category Filesystem
    */
-  type WatchEventHandler = (filename: string, event: "change" | "rename") => void;
+  type WatchEventHandler = (filename: string, event: 'change' | 'rename') => void
 
   /**
    * @category Filesystem
@@ -766,12 +766,12 @@ declare namespace tjs {
      * Aliased as `Symbol.dispose`, so `using w = tjs.watch(...)` closes
      * the watcher at scope exit.
      */
-    close(): void;
+    close(): void
 
     /**
      * Path which is currently being watched.
      */
-    path: string;
+    path: string
   }
 
   /**
@@ -781,44 +781,44 @@ declare namespace tjs {
    * @param path The path to watch.
    * @param handler Function to be called when an event occurs.
    */
-  function watch(path: string, handler: WatchEventHandler): FileWatcher;
+  function watch(path: string, handler: WatchEventHandler): FileWatcher
 
   /**
    * The current user's home directory.
    *
    * @category System
    */
-  const homeDir: string;
+  const homeDir: string
 
   /**
    * The path to the current temporary directory.
    *
    * @category System
    */
-  const tmpDir: string;
+  const tmpDir: string
 
   /**
    * @category System
    */
-  type StdioType = "tty" | "pipe" | "file";
+  type StdioType = 'tty' | 'pipe' | 'file'
 
   /**
    * @category System
    */
   interface StdioInputStream extends ReadableStream<Uint8Array> {
-    isTerminal: boolean;
-    type: StdioType;
-    setRawMode(enable: boolean): void;
+    isTerminal: boolean
+    type: StdioType
+    setRawMode(enable: boolean): void
   }
 
   /**
    * @category System
    */
   interface StdioOutputStream extends WritableStream<Uint8Array> {
-    isTerminal: boolean;
-    type: StdioType;
-    height: number;
-    width: number;
+    isTerminal: boolean
+    type: StdioType
+    height: number
+    width: number
   }
 
   /**
@@ -826,44 +826,44 @@ declare namespace tjs {
    *
    * @category System
    */
-  const stdin: StdioInputStream;
+  const stdin: StdioInputStream
 
   /**
    * Object providing access to standard output.
    *
    * @category System
    */
-  const stdout: StdioOutputStream;
+  const stdout: StdioOutputStream
 
   /**
    * Object providing access to standard error.
    *
    * @category System
    */
-  const stderr: StdioOutputStream;
+  const stderr: StdioOutputStream
 
   /**
    * @category Process
    */
   interface ProcessStatus {
-    exit_status: number;
-    term_signal: Signal | null;
+    exit_status: number
+    term_signal: Signal | null
   }
 
   /**
    * @category Process
    */
   interface ProcessReadableStream extends ReadableStream<Uint8Array> {
-    arrayBuffer(): Promise<ArrayBuffer>;
-    bytes(): Promise<Uint8Array>;
-    text(): Promise<string>;
+    arrayBuffer(): Promise<ArrayBuffer>
+    bytes(): Promise<Uint8Array>
+    text(): Promise<string>
   }
 
   /**
    * @category Process
    */
   interface Process extends AsyncDisposable {
-    kill(signal?: Signal): void;
+    kill(signal?: Signal): void
     /**
      * Resolves once the subprocess has exited.
      *
@@ -871,29 +871,29 @@ declare namespace tjs {
      * `await using p = tjs.spawn(...)` scope, `SIGTERM` is sent (best
      * effort) and {@link wait} is awaited.
      */
-    wait(): Promise<ProcessStatus>;
-    pid: number;
-    stdin: WritableStream<Uint8Array> | null;
-    stdout: ProcessReadableStream | null;
-    stderr: ProcessReadableStream | null;
+    wait(): Promise<ProcessStatus>
+    pid: number
+    stdin: WritableStream<Uint8Array> | null
+    stdout: ProcessReadableStream | null
+    stderr: ProcessReadableStream | null
   }
 
   /**
    * @category Process
    */
-  type ProcessStdio = "inherit" | "pipe" | "ignore";
+  type ProcessStdio = 'inherit' | 'pipe' | 'ignore'
 
   /**
    * @category Process
    */
   interface ProcessOptions {
-    env?: Environment;
-    cwd?: string;
-    uid?: number;
-    gid?: number;
-    stdin?: ProcessStdio;
-    stdout?: ProcessStdio;
-    stderr?: ProcessStdio;
+    env?: Environment
+    cwd?: string
+    uid?: number
+    gid?: number
+    stdin?: ProcessStdio
+    stdout?: ProcessStdio
+    stderr?: ProcessStdio
   }
 
   /**
@@ -903,7 +903,7 @@ declare namespace tjs {
    * @param args Command line arguments for the new process.
    * @param options Extra options.
    */
-  function spawn(args: string | string[], options?: ProcessOptions): Process;
+  function spawn(args: string | string[], options?: ProcessOptions): Process
 
   /**
    * Replace the current process image with a new process image.
@@ -914,27 +914,27 @@ declare namespace tjs {
    * @category Process
    * @param args Command argument list for the new process image.
    */
-  function exec(args: string | string[]): void;
+  function exec(args: string | string[]): void
 
   /**
    * @category Networking
    */
-  type Transport = "tcp" | "udp" | "pipe";
+  type Transport = 'tcp' | 'udp' | 'pipe'
 
   /**
    * @category Networking
    */
   interface ConnectOptions {
     /** Disable Nagle's algorithm (sets `TCP_NODELAY`). */
-    noDelay?: boolean;
+    noDelay?: boolean
     /** TCP keep-alive idle delay, in seconds. Enables keep-alive when set. */
-    keepAliveDelay?: number;
+    keepAliveDelay?: number
     /** Force the address family used to resolve `host`. */
-    dnsQueryType?: "ipv4" | "ipv6";
+    dnsQueryType?: 'ipv4' | 'ipv6'
     /** Local address and port to bind before connecting. */
-    bindAddr?: { ip: string; port: number };
+    bindAddr?: { ip: string; port: number }
     /** Restrict an `AF_INET6` socket to IPv6 only. */
-    ipv6Only?: boolean;
+    ipv6Only?: boolean
   }
 
   /**
@@ -942,17 +942,17 @@ declare namespace tjs {
    */
   interface TLSConnectOptions extends ConnectOptions {
     /** Server Name Indication hostname. Defaults to the host argument. */
-    sni?: string;
+    sni?: string
     /** ALPN protocol list to negotiate. */
-    alpn?: string[];
+    alpn?: string[]
     /** PEM-encoded CA certificate(s) to trust. Defaults to the embedded Mozilla CA bundle. */
-    ca?: string;
+    ca?: string
     /** PEM-encoded client certificate for mutual TLS. */
-    cert?: string;
+    cert?: string
     /** PEM-encoded client private key for mutual TLS. */
-    key?: string;
+    key?: string
     /** Whether to verify the server's certificate. Defaults to true. */
-    verifyPeer?: boolean;
+    verifyPeer?: boolean
   }
 
   /**
@@ -966,35 +966,35 @@ declare namespace tjs {
    * @param options Extra connection options.
    */
   function connect(
-    transport: "tcp",
+    transport: 'tcp',
     host: string,
     port: number,
     options?: ConnectOptions,
-  ): Promise<TCPSocket>;
+  ): Promise<TCPSocket>
   function connect(
-    transport: "tls",
+    transport: 'tls',
     host: string,
     port: number,
     options?: TLSConnectOptions,
-  ): Promise<TLSSocket>;
-  function connect(transport: "pipe", host: string): Promise<PipeSocket>;
+  ): Promise<TLSSocket>
+  function connect(transport: 'pipe', host: string): Promise<PipeSocket>
   function connect(
-    transport: "udp",
+    transport: 'udp',
     host: string,
     port: number,
     options?: ConnectOptions,
-  ): Promise<UDPSocket>;
+  ): Promise<UDPSocket>
 
   /**
    * @category Networking
    */
   interface ListenOptions {
     /** Maximum length of the queue of pending connections. */
-    backlog?: number;
+    backlog?: number
     /** Restrict an `AF_INET6` socket to IPv6 only. */
-    ipv6Only?: boolean;
+    ipv6Only?: boolean
     /** Allow reuse of a local address that is in a `TIME_WAIT` state (`SO_REUSEADDR`). */
-    reuseAddr?: boolean;
+    reuseAddr?: boolean
   }
 
   /**
@@ -1002,15 +1002,15 @@ declare namespace tjs {
    */
   interface TLSListenOptions extends ListenOptions {
     /** PEM-encoded server certificate. Required. */
-    cert: string;
+    cert: string
     /** PEM-encoded server private key. Required. */
-    key: string;
+    key: string
     /** PEM-encoded CA certificate(s) for client certificate verification (mutual TLS). */
-    ca?: string;
+    ca?: string
     /** Whether to require and verify a client certificate (mutual TLS). Defaults to false. */
-    verifyPeer?: boolean;
+    verifyPeer?: boolean
     /** ALPN protocol list to offer. */
-    alpn?: string[];
+    alpn?: string[]
   }
 
   /**
@@ -1024,85 +1024,85 @@ declare namespace tjs {
    * @param options Extra listen options.
    */
   function listen(
-    transport: "tcp",
+    transport: 'tcp',
     host: string,
     port?: number,
     options?: ListenOptions,
-  ): Promise<TCPServerSocket>;
+  ): Promise<TCPServerSocket>
   function listen(
-    transport: "tls",
+    transport: 'tls',
     host: string,
     port?: number,
     options?: TLSListenOptions,
-  ): Promise<TLSServerSocket>;
+  ): Promise<TLSServerSocket>
   function listen(
-    transport: "pipe",
+    transport: 'pipe',
     host: string,
     options?: ListenOptions,
-  ): Promise<PipeServerSocket>;
+  ): Promise<PipeServerSocket>
   function listen(
-    transport: "udp",
+    transport: 'udp',
     host?: string,
     port?: number,
     options?: ListenOptions,
-  ): Promise<UDPSocket>;
+  ): Promise<UDPSocket>
 
   /**
    * Current process ID.
    *
    * @category Process
    */
-  const pid: number;
+  const pid: number
 
   /**
    * Parent process ID.
    *
    * @category Process
    */
-  const ppid: number;
+  const ppid: number
 
   namespace system {
     /**
      * @category System
      */
     interface UserInfo {
-      userName: string;
-      userId: number;
-      groupId: number;
-      shell: string | null;
-      homeDir: string | null;
+      userName: string
+      userId: number
+      groupId: number
+      shell: string | null
+      homeDir: string | null
     }
 
     /**
      * @category System
      */
     interface CpuTimes {
-      user: number;
-      nice: number;
-      sys: number;
-      idle: number;
-      irq: number;
+      user: number
+      nice: number
+      sys: number
+      idle: number
+      irq: number
     }
 
     /**
      * @category System
      */
     interface CpuInfo {
-      model: string;
-      speed: number;
-      times: CpuTimes;
+      model: string
+      speed: number
+      times: CpuTimes
     }
 
     /**
      * @category System
      */
     interface NetworkInterface {
-      name: string;
-      address: string;
-      mac: string;
-      scopeId?: number;
-      netmask: string;
-      internal: boolean;
+      name: string
+      address: string
+      mac: string
+      scopeId?: number
+      netmask: string
+      internal: boolean
     }
   }
 
@@ -1116,39 +1116,39 @@ declare namespace tjs {
     /**
      * Information about the CPUs in the system.
      */
-    readonly cpus: system.CpuInfo[];
+    readonly cpus: system.CpuInfo[]
 
     /**
      * System load average.
      * See [getloadavg(3)](https://man7.org/linux/man-pages/man3/getloadavg.3.html)
      */
-    readonly loadAvg: [number, number, number];
+    readonly loadAvg: [number, number, number]
 
     /**
      * Information about the network interfaces in the system.
      */
-    readonly networkInterfaces: system.NetworkInterface[];
+    readonly networkInterfaces: system.NetworkInterface[]
 
     /**
      * System uptime.
      */
-    readonly uptime: number;
+    readonly uptime: number
 
     /**
      * Current user information from the password database.
      */
-    readonly userInfo: system.UserInfo;
-  };
+    readonly userInfo: system.UserInfo
+  }
 
   /**
    * @category Utilities
    */
   interface ConsolePrinterOptions {
     /** output message to stderr instead of stdout */
-    isWarn?: boolean;
+    isWarn?: boolean
 
     /** how much to indent the message (level of groups) */
-    indent: number;
+    indent: number
   }
 
   /**
@@ -1158,16 +1158,16 @@ declare namespace tjs {
    */
   function createConsole(opts: {
     /** function to print messages to somewhere, see https://console.spec.whatwg.org/#printer */
-    printer: (logLevel: string, args: unknown[], options: ConsolePrinterOptions) => void;
+    printer: (logLevel: string, args: unknown[], options: ConsolePrinterOptions) => void
     /** function to handle normal log messages, see https://console.spec.whatwg.org/#logger */
-    logger?: (logLevel: string, args: unknown[], options: ConsolePrinterOptions) => void;
+    logger?: (logLevel: string, args: unknown[], options: ConsolePrinterOptions) => void
     /** function to clear the console, e.g. send the ASCII ctrl character */
-    clearConsole?: () => void;
+    clearConsole?: () => void
     /** format given values, either by using a format string as first param or otherwise display values in a well readable format, see https://console.spec.whatwg.org/#formatter */
-    formatter?: (args: unknown[]) => string;
+    formatter?: (args: unknown[]) => string
     /** format js values to be well readable */
-    inspect?: (args: unknown[]) => string;
-  }): typeof console;
+    inspect?: (args: unknown[]) => string
+  }): typeof console
 
   // HTTP Server API
 
@@ -1179,7 +1179,7 @@ declare namespace tjs {
   type FetchHandler = (
     request: Request,
     context: RequestContext,
-  ) => Response | Promise<Response> | void;
+  ) => Response | Promise<Response> | void
 
   /**
    * Context object passed to the fetch handler alongside the request.
@@ -1188,14 +1188,14 @@ declare namespace tjs {
    */
   interface RequestContext {
     /** The server instance, useful for WebSocket upgrades. */
-    server: Server;
+    server: Server
     /** The remote client IP address. */
-    remoteAddress: string;
+    remoteAddress: string
     /**
      * The HTTP version the request was received over: `"2"` for HTTP/2
      * (negotiated via ALPN on a TLS connection) or `"1.1"` otherwise.
      */
-    httpVersion: string;
+    httpVersion: string
   }
 
   /**
@@ -1205,15 +1205,15 @@ declare namespace tjs {
    */
   interface TlsOptions {
     /** TLS certificate chain in PEM format. */
-    cert: string;
+    cert: string
     /** TLS private key in PEM format. */
-    key: string;
+    key: string
     /** CA certificate(s) in PEM format, for client certificate verification. */
-    ca?: string;
+    ca?: string
     /** Passphrase for an encrypted private key. */
-    passphrase?: string;
+    passphrase?: string
     /** If `true`, the server requires a valid client certificate. Implies use of {@link ca}. */
-    requestCert?: boolean;
+    requestCert?: boolean
     /**
      * ALPN protocol list to advertise during the TLS handshake, in
      * preference order. When omitted, the server offers every enabled
@@ -1222,7 +1222,7 @@ declare namespace tjs {
      * client that cannot speak h2 fails the ALPN handshake instead of
      * falling back to HTTP/1.1.
      */
-    alpn?: string[];
+    alpn?: string[]
   }
 
   /**
@@ -1232,15 +1232,15 @@ declare namespace tjs {
    */
   interface ServeOptions {
     /** Handler function called for each incoming HTTP request. */
-    fetch: FetchHandler;
+    fetch: FetchHandler
     /** Port to listen on. Defaults to `0` (random available port). */
-    port?: number;
+    port?: number
     /** IP address to bind to. Defaults to `'0.0.0.0'`. */
-    listenIp?: string;
+    listenIp?: string
     /** Optional WebSocket event handlers for upgraded connections. */
-    websocket?: WebSocketHandlers;
+    websocket?: WebSocketHandlers
     /** TLS options for enabling HTTPS. When provided, the server listens for HTTPS connections. */
-    tls?: TlsOptions;
+    tls?: TlsOptions
     /**
      * If `true`, also serve HTTP/3 over QUIC (UDP) on the same port and
      * advertise it to HTTP/1.1 and HTTP/2 clients with an `Alt-Svc`
@@ -1249,7 +1249,7 @@ declare namespace tjs {
      * bound, the server picks another port so TCP and UDP still share
      * one port. Defaults to `false`.
      */
-    http3?: boolean;
+    http3?: boolean
   }
 
   /**
@@ -1259,13 +1259,13 @@ declare namespace tjs {
    */
   interface WebSocketHandlers {
     /** Called when a WebSocket connection is established. */
-    open?(ws: ServerWebSocket): void;
+    open?(ws: ServerWebSocket): void
     /** Called when a message is received. */
-    message?(ws: ServerWebSocket, data: string): void;
+    message?(ws: ServerWebSocket, data: string): void
     /** Called when the WebSocket connection is closed. */
-    close?(ws: ServerWebSocket, code: number, reason: string): void;
+    close?(ws: ServerWebSocket, code: number, reason: string): void
     /** Called when an error occurs on the WebSocket connection. */
-    error?(ws: ServerWebSocket, error: Error): void;
+    error?(ws: ServerWebSocket, error: Error): void
   }
 
   /**
@@ -1275,13 +1275,13 @@ declare namespace tjs {
    */
   interface ServerWebSocket {
     /** Arbitrary data associated with this connection, set via {@link UpgradeOptions.data}. */
-    readonly data: unknown;
+    readonly data: unknown
     /** Send a text message. */
-    sendText(data: string): void;
+    sendText(data: string): void
     /** Send a binary message. */
-    sendBinary(data: Uint8Array): void;
+    sendBinary(data: Uint8Array): void
     /** Close the connection. */
-    close(code?: number, reason?: string): void;
+    close(code?: number, reason?: string): void
   }
 
   /**
@@ -1291,7 +1291,7 @@ declare namespace tjs {
    */
   interface UpgradeOptions {
     /** Arbitrary data to associate with the WebSocket connection, accessible as `ws.data`. */
-    data?: unknown;
+    data?: unknown
   }
 
   /**
@@ -1301,7 +1301,7 @@ declare namespace tjs {
    */
   interface Server extends AsyncDisposable {
     /** The port the server is listening on. */
-    readonly port: number;
+    readonly port: number
     /**
      * Stop accepting new connections and close the server. The returned
      * promise resolves once the listening socket has been fully torn
@@ -1311,7 +1311,7 @@ declare namespace tjs {
      * `await using server = tjs.serve(...)` closes it automatically at
      * scope exit.
      */
-    close(): Promise<void>;
+    close(): Promise<void>
     /**
      * Upgrade an HTTP request to a WebSocket connection. Must be called
      * synchronously inside the fetch handler.
@@ -1320,7 +1320,7 @@ declare namespace tjs {
      * @param options Options for the WebSocket connection.
      * @returns `true` if the upgrade was successful, `false` otherwise.
      */
-    upgrade(request: Request, options?: UpgradeOptions): boolean;
+    upgrade(request: Request, options?: UpgradeOptions): boolean
   }
 
   /**
@@ -1370,7 +1370,7 @@ declare namespace tjs {
    * @param options Server options or a fetch handler function.
    * @returns The server instance.
    */
-  function serve(options: ServeOptions | FetchHandler): Server;
+  function serve(options: ServeOptions | FetchHandler): Server
 
   /**
    * Mapping from a bare specifier (or a `/`-terminated prefix) to a path
@@ -1381,8 +1381,8 @@ declare namespace tjs {
    * @category Modules
    */
   interface ImportMap {
-    imports?: Record<string, string | null>;
-    scopes?: Record<string, Record<string, string | null>>;
+    imports?: Record<string, string | null>
+    scopes?: Record<string, Record<string, string | null>>
   }
 
   /**
@@ -1418,7 +1418,7 @@ declare namespace tjs {
    * @param map The import map. Relative targets resolve against `baseDir`.
    * @param baseDir Directory used to resolve relative paths in `map`.
    */
-  function setImportMap(map: ImportMap, baseDir: string): void;
+  function setImportMap(map: ImportMap, baseDir: string): void
 }
 
 // Direct Sockets API
@@ -1428,12 +1428,12 @@ declare namespace tjs {
  * @category Networking
  */
 interface TCPSocketOpenInfo {
-  readable: ReadableStream<Uint8Array>;
-  writable: WritableStream<Uint8Array>;
-  localAddress: string;
-  localPort: number;
-  remoteAddress: string;
-  remotePort: number;
+  readable: ReadableStream<Uint8Array>
+  writable: WritableStream<Uint8Array>
+  localAddress: string
+  localPort: number
+  remoteAddress: string
+  remotePort: number
 }
 
 /**
@@ -1441,20 +1441,20 @@ interface TCPSocketOpenInfo {
  */
 interface TCPSocketOptions {
   /** Disable Nagle's algorithm (sets `TCP_NODELAY`). */
-  noDelay?: boolean;
+  noDelay?: boolean
   /** TCP keep-alive idle delay, in seconds. Enables keep-alive when set. */
-  keepAliveDelay?: number;
+  keepAliveDelay?: number
   /** Force the address family used to resolve the remote address. */
-  dnsQueryType?: "ipv4" | "ipv6";
+  dnsQueryType?: 'ipv4' | 'ipv6'
 }
 
 /**
  * @category Networking
  */
 declare class TCPSocket {
-  constructor(remoteAddress: string, remotePort: number, options?: TCPSocketOptions);
-  readonly opened: Promise<TCPSocketOpenInfo>;
-  readonly closed: Promise<void>;
+  constructor(remoteAddress: string, remotePort: number, options?: TCPSocketOptions)
+  readonly opened: Promise<TCPSocketOpenInfo>
+  readonly closed: Promise<void>
   /**
    * Initiates close. Use {@link closed} to await full teardown.
    *
@@ -1462,7 +1462,7 @@ declare class TCPSocket {
    * `await using s = new TCPSocket(...)` scope the socket is closed and
    * {@link closed} is awaited.
    */
-  close(): void;
+  close(): void
 }
 interface TCPSocket extends AsyncDisposable {}
 
@@ -1470,9 +1470,9 @@ interface TCPSocket extends AsyncDisposable {}
  * @category Networking
  */
 interface TCPServerSocketOpenInfo {
-  readable: ReadableStream<TCPSocket>;
-  localAddress: string;
-  localPort: number;
+  readable: ReadableStream<TCPSocket>
+  localAddress: string
+  localPort: number
 }
 
 /**
@@ -1480,20 +1480,20 @@ interface TCPServerSocketOpenInfo {
  */
 interface TCPServerSocketOptions {
   /** Local port to listen on. Defaults to an OS-assigned port (`0`). */
-  localPort?: number;
+  localPort?: number
   /** Maximum length of the queue of pending connections. */
-  backlog?: number;
+  backlog?: number
   /** Restrict an `AF_INET6` socket to IPv6 only. */
-  ipv6Only?: boolean;
+  ipv6Only?: boolean
 }
 
 /**
  * @category Networking
  */
 declare class TCPServerSocket {
-  constructor(localAddress: string, options?: TCPServerSocketOptions);
-  readonly opened: Promise<TCPServerSocketOpenInfo>;
-  readonly closed: Promise<void>;
+  constructor(localAddress: string, options?: TCPServerSocketOptions)
+  readonly opened: Promise<TCPServerSocketOpenInfo>
+  readonly closed: Promise<void>
   /**
    * Initiates close. Use {@link closed} to await full teardown.
    *
@@ -1501,7 +1501,7 @@ declare class TCPServerSocket {
    * `await using s = new TCPServerSocket(...)` scope the listener is
    * closed and {@link closed} is awaited.
    */
-  close(): void;
+  close(): void
 }
 interface TCPServerSocket extends AsyncDisposable {}
 
@@ -1511,14 +1511,14 @@ interface TCPServerSocket extends AsyncDisposable {}
  * @category Networking
  */
 interface TLSSocketOpenInfo {
-  readable: ReadableStream<Uint8Array>;
-  writable: WritableStream<Uint8Array>;
-  localAddress: string;
-  localPort: number;
-  remoteAddress: string;
-  remotePort: number;
+  readable: ReadableStream<Uint8Array>
+  writable: WritableStream<Uint8Array>
+  localAddress: string
+  localPort: number
+  remoteAddress: string
+  remotePort: number
   /** The ALPN protocol negotiated during the TLS handshake, or null. */
-  alpn: string | null;
+  alpn: string | null
 }
 
 /**
@@ -1528,20 +1528,20 @@ interface TLSSocketOpenInfo {
  */
 interface TLSSocketOptions {
   /** Server Name Indication hostname. Defaults to remoteAddress. */
-  sni?: string;
+  sni?: string
   /** ALPN protocol list to negotiate. */
-  alpn?: string[];
+  alpn?: string[]
   /** PEM-encoded CA certificate(s) to trust. Defaults to the embedded Mozilla CA bundle. */
-  ca?: string;
+  ca?: string
   /** PEM-encoded client certificate for mutual TLS. */
-  cert?: string;
+  cert?: string
   /** PEM-encoded client private key for mutual TLS. */
-  key?: string;
+  key?: string
   /** Whether to verify the server's certificate. Defaults to true. */
-  verifyPeer?: boolean;
-  noDelay?: boolean;
-  keepAliveDelay?: number;
-  dnsQueryType?: "ipv4" | "ipv6";
+  verifyPeer?: boolean
+  noDelay?: boolean
+  keepAliveDelay?: number
+  dnsQueryType?: 'ipv4' | 'ipv6'
 }
 
 /**
@@ -1552,9 +1552,9 @@ interface TLSSocketOptions {
  * @category Networking
  */
 declare class TLSSocket {
-  constructor(remoteAddress: string, remotePort: number, options?: TLSSocketOptions);
-  readonly opened: Promise<TLSSocketOpenInfo>;
-  readonly closed: Promise<void>;
+  constructor(remoteAddress: string, remotePort: number, options?: TLSSocketOptions)
+  readonly opened: Promise<TLSSocketOpenInfo>
+  readonly closed: Promise<void>
   /**
    * Initiates close. Use {@link closed} to await full teardown.
    *
@@ -1562,7 +1562,7 @@ declare class TLSSocket {
    * `await using s = new TLSSocket(...)` scope the socket is closed and
    * {@link closed} is awaited.
    */
-  close(): void;
+  close(): void
 }
 interface TLSSocket extends AsyncDisposable {}
 
@@ -1572,9 +1572,9 @@ interface TLSSocket extends AsyncDisposable {}
  * @category Networking
  */
 interface TLSServerSocketOpenInfo {
-  readable: ReadableStream<TLSSocket>;
-  localAddress: string;
-  localPort: number;
+  readable: ReadableStream<TLSSocket>
+  localAddress: string
+  localPort: number
 }
 
 /**
@@ -1583,19 +1583,19 @@ interface TLSServerSocketOpenInfo {
  * @category Networking
  */
 interface TLSServerSocketOptions {
-  localPort?: number;
+  localPort?: number
   /** PEM-encoded server certificate. Required. */
-  cert: string;
+  cert: string
   /** PEM-encoded server private key. Required. */
-  key: string;
+  key: string
   /** PEM-encoded CA certificate(s) for client certificate verification (mutual TLS). */
-  ca?: string;
+  ca?: string
   /** Whether to require and verify a client certificate (mutual TLS). Defaults to false. */
-  verifyPeer?: boolean;
+  verifyPeer?: boolean
   /** ALPN protocol list to offer. */
-  alpn?: string[];
-  backlog?: number;
-  ipv6Only?: boolean;
+  alpn?: string[]
+  backlog?: number
+  ipv6Only?: boolean
 }
 
 /**
@@ -1605,9 +1605,9 @@ interface TLSServerSocketOptions {
  * @category Networking
  */
 declare class TLSServerSocket {
-  constructor(localAddress: string, options: TLSServerSocketOptions);
-  readonly opened: Promise<TLSServerSocketOpenInfo>;
-  readonly closed: Promise<void>;
+  constructor(localAddress: string, options: TLSServerSocketOptions)
+  readonly opened: Promise<TLSServerSocketOpenInfo>
+  readonly closed: Promise<void>
   /**
    * Initiates close. Use {@link closed} to await full teardown.
    *
@@ -1615,7 +1615,7 @@ declare class TLSServerSocket {
    * `await using s = new TLSServerSocket(...)` scope the listener is
    * closed and {@link closed} is awaited.
    */
-  close(): void;
+  close(): void
 }
 interface TLSServerSocket extends AsyncDisposable {}
 
@@ -1623,22 +1623,22 @@ interface TLSServerSocket extends AsyncDisposable {}
  * @category Networking
  */
 interface UDPMessage {
-  data: Uint8Array;
-  remoteAddress?: string;
-  remotePort?: number;
+  data: Uint8Array
+  remoteAddress?: string
+  remotePort?: number
 }
 
 /**
  * @category Networking
  */
 interface UDPSocketOpenInfo {
-  readable: ReadableStream<UDPMessage>;
-  writable: WritableStream<UDPMessage>;
-  localAddress: string;
-  localPort: number;
-  remoteAddress?: string;
-  remotePort?: number;
-  multicastController: MulticastController;
+  readable: ReadableStream<UDPMessage>
+  writable: WritableStream<UDPMessage>
+  localAddress: string
+  localPort: number
+  remoteAddress?: string
+  remotePort?: number
+  multicastController: MulticastController
 }
 
 /**
@@ -1648,15 +1648,15 @@ interface MulticastController {
   /**
    * Joins a multicast group.
    */
-  joinGroup(ipAddress: string): Promise<void>;
+  joinGroup(ipAddress: string): Promise<void>
   /**
    * Leaves a multicast group.
    */
-  leaveGroup(ipAddress: string): Promise<void>;
+  leaveGroup(ipAddress: string): Promise<void>
   /**
    * A frozen array of currently joined multicast group addresses.
    */
-  readonly joinedGroups: readonly string[];
+  readonly joinedGroups: readonly string[]
 }
 
 /**
@@ -1664,44 +1664,44 @@ interface MulticastController {
  */
 interface UDPSocketOptions {
   /** Default remote address for sent datagrams (connects the socket). */
-  remoteAddress?: string;
+  remoteAddress?: string
   /** Default remote port for sent datagrams. */
-  remotePort?: number;
+  remotePort?: number
   /** Local address to bind to. */
-  localAddress?: string;
+  localAddress?: string
   /** Local port to bind to. Defaults to an OS-assigned port (`0`). */
-  localPort?: number;
+  localPort?: number
   /** Force the address family used to resolve addresses. */
-  dnsQueryType?: "ipv4" | "ipv6";
+  dnsQueryType?: 'ipv4' | 'ipv6'
   /** Allow reuse of a local address already in use (`SO_REUSEADDR`). */
-  reuseAddr?: boolean;
+  reuseAddr?: boolean
   /** Restrict an `AF_INET6` socket to IPv6 only. */
-  ipv6Only?: boolean;
+  ipv6Only?: boolean
   /**
    * Enable sending to broadcast addresses (`SO_BROADCAST`). Default is false.
    */
-  broadcast?: boolean;
+  broadcast?: boolean
   /**
    * TTL for multicast packets. Each router hop decrements this value. Default is 1.
    */
-  multicastTimeToLive?: number;
+  multicastTimeToLive?: number
   /**
    * Whether packets sent to the multicast group are looped back to the sender. Default is true.
    */
-  multicastLoopback?: boolean;
+  multicastLoopback?: boolean
   /**
    * Permits address reuse, essential for multiple applications listening on the same multicast address/port. Default is false.
    */
-  multicastAllowAddressSharing?: boolean;
+  multicastAllowAddressSharing?: boolean
 }
 
 /**
  * @category Networking
  */
 declare class UDPSocket {
-  constructor(options: UDPSocketOptions);
-  readonly opened: Promise<UDPSocketOpenInfo>;
-  readonly closed: Promise<void>;
+  constructor(options: UDPSocketOptions)
+  readonly opened: Promise<UDPSocketOpenInfo>
+  readonly closed: Promise<void>
   /**
    * Initiates close. Use {@link closed} to await full teardown.
    *
@@ -1709,7 +1709,7 @@ declare class UDPSocket {
    * `await using s = new UDPSocket(...)` scope the socket is closed and
    * {@link closed} is awaited.
    */
-  close(): void;
+  close(): void
 }
 interface UDPSocket extends AsyncDisposable {}
 
@@ -1717,19 +1717,19 @@ interface UDPSocket extends AsyncDisposable {}
  * @category Networking
  */
 interface PipeSocketOpenInfo {
-  readable: ReadableStream<Uint8Array>;
-  writable: WritableStream<Uint8Array>;
-  localAddress: string;
-  remoteAddress: string;
+  readable: ReadableStream<Uint8Array>
+  writable: WritableStream<Uint8Array>
+  localAddress: string
+  remoteAddress: string
 }
 
 /**
  * @category Networking
  */
 declare class PipeSocket {
-  constructor(path: string);
-  readonly opened: Promise<PipeSocketOpenInfo>;
-  readonly closed: Promise<void>;
+  constructor(path: string)
+  readonly opened: Promise<PipeSocketOpenInfo>
+  readonly closed: Promise<void>
   /**
    * Initiates close. Use {@link closed} to await full teardown.
    *
@@ -1737,7 +1737,7 @@ declare class PipeSocket {
    * `await using s = new PipeSocket(...)` scope the socket is closed and
    * {@link closed} is awaited.
    */
-  close(): void;
+  close(): void
 }
 interface PipeSocket extends AsyncDisposable {}
 
@@ -1745,8 +1745,8 @@ interface PipeSocket extends AsyncDisposable {}
  * @category Networking
  */
 interface PipeServerSocketOpenInfo {
-  readable: ReadableStream<PipeSocket>;
-  localAddress: string;
+  readable: ReadableStream<PipeSocket>
+  localAddress: string
 }
 
 /**
@@ -1754,16 +1754,16 @@ interface PipeServerSocketOpenInfo {
  */
 interface PipeServerSocketOptions {
   /** Maximum length of the queue of pending connections. */
-  backlog?: number;
+  backlog?: number
 }
 
 /**
  * @category Networking
  */
 declare class PipeServerSocket {
-  constructor(path: string, options?: PipeServerSocketOptions);
-  readonly opened: Promise<PipeServerSocketOpenInfo>;
-  readonly closed: Promise<void>;
+  constructor(path: string, options?: PipeServerSocketOptions)
+  readonly opened: Promise<PipeServerSocketOpenInfo>
+  readonly closed: Promise<void>
   /**
    * Initiates close. Use {@link closed} to await full teardown.
    *
@@ -1771,7 +1771,7 @@ declare class PipeServerSocket {
    * `await using s = new PipeServerSocket(...)` scope the listener is
    * closed and {@link closed} is awaited.
    */
-  close(): void;
+  close(): void
 }
 interface PipeServerSocket extends AsyncDisposable {}
 
@@ -1803,22 +1803,22 @@ interface Worker extends Disposable {}
  *
  * @module tjs:assert
  */
-declare module "tjs:assert" {
+declare module 'tjs:assert' {
   export interface IAssertionResult<T> {
-    pass: boolean;
-    actual: unknown;
-    expected: T;
-    description: string;
-    operator: string;
-    at?: string;
+    pass: boolean
+    actual: unknown
+    expected: T
+    description: string
+    operator: string
+    at?: string
   }
 
   export interface ComparatorAssertionFunction {
-    <T>(actual: unknown, expected: T, description?: string): IAssertionResult<T>;
+    <T>(actual: unknown, expected: T, description?: string): IAssertionResult<T>
   }
 
   export interface BooleanAssertionFunction {
-    (actual: unknown, description?: string): IAssertionResult<boolean>;
+    (actual: unknown, description?: string): IAssertionResult<boolean>
   }
 
   export type ErrorAssertionFunction = {
@@ -1826,63 +1826,63 @@ declare module "tjs:assert" {
       fn: Function,
       expected: RegExp | Function,
       description?: string,
-    ): IAssertionResult<string | Function>;
-    (fn: Function, description?: string): IAssertionResult<string>;
-  };
+    ): IAssertionResult<string | Function>
+    (fn: Function, description?: string): IAssertionResult<string>
+  }
 
   export interface MessageAssertionFunction {
-    (message?: string): IAssertionResult<string>;
+    (message?: string): IAssertionResult<string>
   }
 
   export interface IAssert {
-    equal: ComparatorAssertionFunction;
+    equal: ComparatorAssertionFunction
 
-    equals: ComparatorAssertionFunction;
+    equals: ComparatorAssertionFunction
 
-    eq: ComparatorAssertionFunction;
+    eq: ComparatorAssertionFunction
 
-    deepEqual: ComparatorAssertionFunction;
+    deepEqual: ComparatorAssertionFunction
 
-    notEqual: ComparatorAssertionFunction;
+    notEqual: ComparatorAssertionFunction
 
-    notEquals: ComparatorAssertionFunction;
+    notEquals: ComparatorAssertionFunction
 
-    notEq: ComparatorAssertionFunction;
+    notEq: ComparatorAssertionFunction
 
-    notDeepEqual: ComparatorAssertionFunction;
+    notDeepEqual: ComparatorAssertionFunction
 
-    is: ComparatorAssertionFunction;
+    is: ComparatorAssertionFunction
 
-    same: ComparatorAssertionFunction;
+    same: ComparatorAssertionFunction
 
-    isNot: ComparatorAssertionFunction;
+    isNot: ComparatorAssertionFunction
 
-    notSame: ComparatorAssertionFunction;
+    notSame: ComparatorAssertionFunction
 
-    ok: BooleanAssertionFunction;
+    ok: BooleanAssertionFunction
 
-    truthy: BooleanAssertionFunction;
+    truthy: BooleanAssertionFunction
 
-    notOk: BooleanAssertionFunction;
+    notOk: BooleanAssertionFunction
 
-    falsy: BooleanAssertionFunction;
+    falsy: BooleanAssertionFunction
 
-    fail: MessageAssertionFunction;
+    fail: MessageAssertionFunction
 
-    throws: ErrorAssertionFunction;
+    throws: ErrorAssertionFunction
 
-    doesNotThrow: ErrorAssertionFunction;
+    doesNotThrow: ErrorAssertionFunction
   }
 
-  function factory(options?: IAssertOptions): IAssert;
+  function factory(options?: IAssertOptions): IAssert
 
-  export const Assert: IAssert;
+  export const Assert: IAssert
 
   export interface IAssertOptions {
-    onResult: (result: IAssertionResult<unknown>) => void;
+    onResult: (result: IAssertionResult<unknown>) => void
   }
 
-  export default Assert;
+  export default Assert
 }
 
 // ---- ffi.d.ts ----------------------------------------------------
@@ -1906,7 +1906,7 @@ declare module "tjs:assert" {
  *
  * @module tjs:ffi
  */
-declare module "tjs:ffi" {
+declare module 'tjs:ffi' {
   /**
    * Opaque pointer object. Stores a native `void*` with full precision.
    * Null pointers are represented as JavaScript `null`.
@@ -1930,13 +1930,13 @@ declare module "tjs:ffi" {
      * that touching it off-thread is actually allowed by that library (many
      * — e.g. SDL rendering — are single-threaded or main-thread-only).
      */
-    readonly value: bigint;
+    readonly value: bigint
     /** Returns hex string representation, e.g. `"0x7fff5a2b3c00"`. */
-    toString(): string;
+    toString(): string
     /** Returns a new pointer offset by `n` bytes. */
-    offset(n: number): NativePointer;
+    offset(n: number): NativePointer
     /** Returns `true` if both pointers refer to the same address. */
-    equals(other: NativePointer | null): boolean;
+    equals(other: NativePointer | null): boolean
     /**
      * Returns a **zero-copy** `Uint8Array` of `byteLength` bytes that aliases
      * the native memory starting at this pointer (plus an optional
@@ -1949,12 +1949,12 @@ declare module "tjs:ffi" {
      * every view over it; accessing a view after the memory has been freed,
      * moved or reallocated is undefined behaviour and can crash the process.
      */
-    toUint8Array(byteLength: number, byteOffset?: number): Uint8Array;
+    toUint8Array(byteLength: number, byteOffset?: number): Uint8Array
     /**
      * Like {@link NativePointer.toUint8Array}, but returns a zero-copy
      * {@link ExternalArrayBuffer}. The same lifetime caveats apply.
      */
-    toArrayBuffer(byteLength: number, byteOffset?: number): ExternalArrayBuffer;
+    toArrayBuffer(byteLength: number, byteOffset?: number): ExternalArrayBuffer
   }
 
   /**
@@ -1975,7 +1975,7 @@ declare module "tjs:ffi" {
      * or copy the underlying bytes, so it is safe to call once the memory is
      * gone.
      */
-    detach(): void;
+    detach(): void
   }
 
   /**
@@ -1983,7 +1983,7 @@ declare module "tjs:ffi" {
    * checks. Not constructible — instances come from {@link NativePointer}
    * views.
    */
-  export const ExternalArrayBuffer: Function & { readonly prototype: ExternalArrayBuffer };
+  export const ExternalArrayBuffer: Function & { readonly prototype: ExternalArrayBuffer }
 
   /**
    * Direct memory reads from a pointer at a given byte offset.
@@ -1997,100 +1997,100 @@ declare module "tjs:ffi" {
    * exact value.
    */
   export const read: {
-    u8(ptr: NativePointer, offset?: number): number;
-    i8(ptr: NativePointer, offset?: number): number;
-    u16(ptr: NativePointer, offset?: number): number;
-    i16(ptr: NativePointer, offset?: number): number;
-    u32(ptr: NativePointer, offset?: number): number;
-    i32(ptr: NativePointer, offset?: number): number;
+    u8(ptr: NativePointer, offset?: number): number
+    i8(ptr: NativePointer, offset?: number): number
+    u16(ptr: NativePointer, offset?: number): number
+    i16(ptr: NativePointer, offset?: number): number
+    u32(ptr: NativePointer, offset?: number): number
+    i32(ptr: NativePointer, offset?: number): number
     /** Lossy above 2**53 - 1; high-bit-set values read back negative. */
-    u64(ptr: NativePointer, offset?: number): number;
+    u64(ptr: NativePointer, offset?: number): number
     /** Lossy above 2**53 - 1. */
-    i64(ptr: NativePointer, offset?: number): number;
-    f32(ptr: NativePointer, offset?: number): number;
-    f64(ptr: NativePointer, offset?: number): number;
-    ptr(ptr: NativePointer, offset?: number): NativePointer | null;
-  };
+    i64(ptr: NativePointer, offset?: number): number
+    f32(ptr: NativePointer, offset?: number): number
+    f64(ptr: NativePointer, offset?: number): number
+    ptr(ptr: NativePointer, offset?: number): NativePointer | null
+  }
 
   export interface SimpleType<T = any> {
-    toBuffer(data: T, ctx?: {}): Uint8Array;
-    fromBuffer(buffer: Uint8Array, ctx?: {}): T;
-    readonly size: number;
-    readonly name: string;
+    toBuffer(data: T, ctx?: {}): Uint8Array
+    fromBuffer(buffer: Uint8Array, ctx?: {}): T
+    readonly size: number
+    readonly name: string
   }
 
   export class AdvancedType<T, ST extends SimpleType<T>> implements SimpleType<T> {
     constructor(
       type: ST,
       conf: {
-        toBuffer?: (data: T, ctx?: {}) => Uint8Array;
-        fromBuffer?: (buf: Uint8Array, ctx?: {}) => T;
-        getFfiTypeStruct?: () => SimpleType<T>;
-        name?: string;
+        toBuffer?: (data: T, ctx?: {}) => Uint8Array
+        fromBuffer?: (buf: Uint8Array, ctx?: {}) => T
+        getFfiTypeStruct?: () => SimpleType<T>
+        name?: string
       },
-    );
-    readonly ffiType: ST;
-    readonly ffiTypeStruct: SimpleType<T>;
+    )
+    readonly ffiType: ST
+    readonly ffiTypeStruct: SimpleType<T>
 
-    toBuffer(data: T, ctx?: {}): Uint8Array;
-    fromBuffer(buffer: Uint8Array, ctx?: {}): T;
-    readonly size: number;
-    readonly name: string;
+    toBuffer(data: T, ctx?: {}): Uint8Array
+    fromBuffer(buffer: Uint8Array, ctx?: {}): T
+    readonly size: number
+    readonly name: string
   }
 
   export const types: {
-    void: SimpleType<void>;
-    uint8: SimpleType<number>;
-    sint8: SimpleType<number>;
-    uint16: SimpleType<number>;
-    sint16: SimpleType<number>;
-    uint32: SimpleType<number>;
-    sint32: SimpleType<number>;
-    uint64: SimpleType<number>;
-    sint64: SimpleType<number>;
-    float: SimpleType<number>;
-    double: SimpleType<number>;
+    void: SimpleType<void>
+    uint8: SimpleType<number>
+    sint8: SimpleType<number>
+    uint16: SimpleType<number>
+    sint16: SimpleType<number>
+    uint32: SimpleType<number>
+    sint32: SimpleType<number>
+    uint64: SimpleType<number>
+    sint64: SimpleType<number>
+    float: SimpleType<number>
+    double: SimpleType<number>
     /** A `void*`. A NULL pointer marshals to and from `null`. */
-    pointer: SimpleType<NativePointer | null>;
-    longdouble: SimpleType<number>;
-    uchar: SimpleType<number>;
-    schar: SimpleType<number>;
-    ushort: SimpleType<number>;
-    sshort: SimpleType<number>;
-    uint: SimpleType<number>;
-    sint: SimpleType<number>;
-    ulong: SimpleType<number>;
-    slong: SimpleType<number>;
-    sllong: SimpleType<number>;
-    ullong: SimpleType<number>;
+    pointer: SimpleType<NativePointer | null>
+    longdouble: SimpleType<number>
+    uchar: SimpleType<number>
+    schar: SimpleType<number>
+    ushort: SimpleType<number>
+    sshort: SimpleType<number>
+    uint: SimpleType<number>
+    sint: SimpleType<number>
+    ulong: SimpleType<number>
+    slong: SimpleType<number>
+    sllong: SimpleType<number>
+    ullong: SimpleType<number>
 
-    size: SimpleType<number>;
-    ssize: SimpleType<number>;
+    size: SimpleType<number>
+    ssize: SimpleType<number>
 
-    string: SimpleType<string>;
+    string: SimpleType<string>
 
-    buffer: SimpleType<Uint8Array>;
+    buffer: SimpleType<Uint8Array>
 
     /**
      * A C flag one byte wide — C99 `bool`, ObjC `BOOL` — carried as a JS
      * boolean. Anything nonzero reads back as `true`.
      */
-    bool_u8: SimpleType<boolean>;
+    bool_u8: SimpleType<boolean>
     /** A C flag four bytes wide — Win32 `BOOL` — carried as a JS boolean. */
-    bool_u32: SimpleType<boolean>;
+    bool_u32: SimpleType<boolean>
 
-    jscallback: <T extends JSCallback>() => SimpleType<T>;
-  };
+    jscallback: <T extends JSCallback>() => SimpleType<T>
+  }
 
   /**
    * Platform-specific shared library file extension: `'dylib'` on macOS,
    * `'so'` on Linux, `'dll'` on Windows.
    */
-  export const suffix: string;
+  export const suffix: string
 
-  export function bufferToString(buf: Uint8Array): string;
-  export function stringToBuffer(s: string): Uint8Array;
-  export function bufferToPointer(buf: Uint8Array): NativePointer;
+  export function bufferToString(buf: Uint8Array): string
+  export function stringToBuffer(s: string): Uint8Array
+  export function bufferToPointer(buf: Uint8Array): NativePointer
 
   /**
    * Rebuild a {@link NativePointer} from a raw address obtained via
@@ -2104,56 +2104,56 @@ declare module "tjs:ffi" {
    * and thread-safety caveats — this fabricates a pointer from an arbitrary
    * integer, so dereferencing a bogus address is undefined behaviour.
    */
-  export function createPointer(value: bigint): NativePointer | null;
+  export function createPointer(value: bigint): NativePointer | null
 
   export class Pointer<T, N extends number> {
-    constructor(addr: NativePointer | null, level: N, type: SimpleType<T>);
+    constructor(addr: NativePointer | null, level: N, type: SimpleType<T>)
     /** `null` when the pointer is NULL, i.e. when {@link isNull} is `true`. */
-    readonly addr: NativePointer | null;
-    readonly level: N;
-    readonly type: SimpleType<T>;
-    readonly isNull: boolean;
+    readonly addr: NativePointer | null
+    readonly level: N
+    readonly type: SimpleType<T>
+    readonly isNull: boolean
 
-    deref(): N extends 1 ? T : Pointer<T, any>;
+    deref(): N extends 1 ? T : Pointer<T, any>
 
-    derefAll(): T;
+    derefAll(): T
 
-    static createRef<T>(type: SimpleType<T>, data: T): Pointer<T, 1>;
-    static createRefFromBuf<T>(type: SimpleType<T>, buf: Uint8Array): Pointer<T, 1>;
+    static createRef<T>(type: SimpleType<T>, data: T): Pointer<T, 1>
+    static createRefFromBuf<T>(type: SimpleType<T>, buf: Uint8Array): Pointer<T, 1>
   }
 
   export class PointerType<T, ST extends SimpleType<T>, N extends number = 1> extends AdvancedType<
     Pointer<T, N>,
     PointerType<T, ST, N>
   > {
-    constructor(type: ST, level?: N);
-    toBuffer(data: Pointer<T, N> | NativePointer | null, ctx?: {}): Uint8Array;
-    fromBuffer(buf: Uint8Array, ctx?: {}): Pointer<T, N>;
-    get type(): ST;
-    get level(): N;
+    constructor(type: ST, level?: N)
+    toBuffer(data: Pointer<T, N> | NativePointer | null, ctx?: {}): Uint8Array
+    fromBuffer(buf: Uint8Array, ctx?: {}): Pointer<T, N>
+    get type(): ST
+    get level(): N
   }
 
   export class StructType<
     Obj,
     FT extends Array<
       {
-        [K in keyof Obj]: [K, SimpleType<Obj[K]>];
+        [K in keyof Obj]: [K, SimpleType<Obj[K]>]
       }[keyof Obj]
     >,
   > extends AdvancedType<Obj, StructType<Obj, FT>> {
-    constructor(fields: FT, name: string);
-    readonly fields: FT;
+    constructor(fields: FT, name: string)
+    readonly fields: FT
   }
 
   export class ArrayType<T, V = Array<T>> extends AdvancedType<V, ArrayType<T, V>> {
-    constructor(type: SimpleType<T>, length: number, name: string);
-    readonly ffiTypeStruct: SimpleType<V>;
-    readonly length: number;
-    readonly size: number;
+    constructor(type: SimpleType<T>, length: number, name: string)
+    readonly ffiTypeStruct: SimpleType<V>
+    readonly length: number
+    readonly size: number
   }
 
   export class StaticStringType extends ArrayType<number, string> {
-    constructor(length: number, name: string);
+    constructor(length: number, name: string)
   }
 
   /**
@@ -2165,7 +2165,7 @@ declare module "tjs:ffi" {
    * `number` and `name` a `string`. Values are typed `any` rather than
    * `unknown` so that reading a field back needs no cast.
    */
-  export type StructValues = Record<string, any>;
+  export type StructValues = Record<string, any>
 
   /**
    * A name -> value mapping over an integer field, from {@link defineEnum}.
@@ -2178,24 +2178,24 @@ declare module "tjs:ffi" {
    */
   export interface EnumDef {
     /** The mapping the enum was defined with, frozen. */
-    readonly members: Readonly<Record<string, number>>;
+    readonly members: Readonly<Record<string, number>>
     /**
      * The integer type the enum is stored in, i.e. what libffi lays out.
      * Defaults to `types.sint`, which is what a C compiler gives an enum
      * whose enumerators fit in an `int`.
      */
-    readonly type: SimpleType<number>;
+    readonly type: SimpleType<number>
     /** Size in bytes of {@link EnumDef.type}. */
-    readonly size: number;
+    readonly size: number
     /** A description of the mapping, e.g. `'enum(RED, GREEN, BLUE)'`. */
-    readonly name: string;
+    readonly name: string
     /**
      * The integer for a member name, or for a value that is already one of
      * the enum's; `undefined` for anything else.
      */
-    valueFor(nameOrValue: string | number | bigint): number | undefined;
+    valueFor(nameOrValue: string | number | bigint): number | undefined
     /** The member name for a value, `undefined` if the enum has none. */
-    nameFor(value: number | bigint): string | undefined;
+    nameFor(value: number | bigint): string | undefined
   }
 
   /**
@@ -2213,7 +2213,7 @@ declare module "tjs:ffi" {
    * - `[ elementType ]`, a pointer to a run of elements whose count lives in
    *   the field that names this one in {@link StructFieldOptions.lengthOf}.
    */
-  export type StructFieldType = TypeOrAlias | StructDef | EnumDef | [StructFieldType];
+  export type StructFieldType = TypeOrAlias | StructDef | EnumDef | [StructFieldType]
 
   /**
    * Runs on pack and rejects a value by throwing. It sees the value as the
@@ -2228,7 +2228,7 @@ declare module "tjs:ffi" {
     value: any,
     field: string,
     context: { input: StructValues },
-  ) => void;
+  ) => void
 
   /** Per-field options, the third element of a {@link StructField} entry. */
   export interface StructFieldOptions {
@@ -2237,25 +2237,25 @@ declare module "tjs:ffi" {
      * `undefined`: `null` is a value a `'pointer'` or `'cstring'` field
      * takes, and is packed as a null address. Wins over `optional`.
      */
-    default?: any;
+    default?: any
     /**
      * When `true`, an absent field is zeroed instead of throwing — which
      * unpacks back as `0`, `false`, or `null` for a pointer or a string.
      */
-    optional?: boolean;
+    optional?: boolean
     /** One validator, or a list of them; every one runs. */
-    validate?: StructValidator | StructValidator[];
+    validate?: StructValidator | StructValidator[]
     /** Maps the value the caller gave to the one the field stores. */
-    packTransform?: (value: any) => any;
+    packTransform?: (value: any) => any
     /** Maps the stored value back on the way out of `unpack`. */
-    unpackTransform?: (value: any) => any;
+    unpackTransform?: (value: any) => any
     /**
      * Answered once, when the struct is defined: a field whose condition
      * returns `false` is not part of the struct at all, so it neither shows
      * up in the layout nor shifts the fields after it. This is how a member
      * only some platforms have is expressed.
      */
-    condition?: () => boolean;
+    condition?: () => boolean
     /**
      * Names the field this one holds the element count of — a
      * `[ elementType ]` field, or a `'cstring'` field, which pairs into C's
@@ -2264,29 +2264,29 @@ declare module "tjs:ffi" {
      * `default`, `optional`, `validate` and `packTransform` are rejected on
      * it.
      */
-    lengthOf?: string;
+    lengthOf?: string
     /**
      * For a nested {@link StructDef} field: store the address of a buffer of
      * its own instead of laying the struct out inline, i.e. C's
      * `struct limits *`. A null pointer unpacks as `null`.
      */
-    asPointer?: boolean;
+    asPointer?: boolean
   }
 
   /** One entry of a {@link defineStruct} field list. */
   export type StructField =
     | readonly [name: string, type: StructFieldType]
-    | readonly [name: string, type: StructFieldType, options: StructFieldOptions];
+    | readonly [name: string, type: StructFieldType, options: StructFieldOptions]
 
   /** One field's place in the layout, as reported by {@link StructDef.describe}. */
   export interface StructFieldInfo {
-    readonly name: string;
+    readonly name: string
     /** Byte offset from the start of the struct, as computed by libffi. */
-    readonly offset: number;
+    readonly offset: number
     /** Bytes the field occupies — a pointer's worth for a pointer field. */
-    readonly size: number;
+    readonly size: number
     /** The field type's name, e.g. `'type_sint32'`, `'u8[]'`, `'enum(RED, GREEN)'`. */
-    readonly type: string;
+    readonly type: string
   }
 
   /**
@@ -2300,9 +2300,9 @@ declare module "tjs:ffi" {
    */
   export interface StructDef extends AdvancedType<StructValues, SimpleType<StructValues>> {
     /** Struct bytes for `obj`, `size` bytes long. */
-    pack(obj: StructValues): Uint8Array;
+    pack(obj: StructValues): Uint8Array
     /** The object `buf` holds. Reads the struct at offset 0. */
-    unpack(buf: ArrayBuffer | ArrayBufferView): StructValues;
+    unpack(buf: ArrayBuffer | ArrayBufferView): StructValues
     /**
      * Write the fields into an object the caller owns and return it, rather
      * than allocating a result object. Only the struct's own fields are
@@ -2316,9 +2316,9 @@ declare module "tjs:ffi" {
       buf: ArrayBuffer | ArrayBufferView,
       target: T,
       offset?: number,
-    ): T & StructValues;
+    ): T & StructValues
     /** Unpack `count` structs packed back to back, from offset 0. */
-    unpackList(buf: ArrayBuffer | ArrayBufferView, count: number): StructValues[];
+    unpackList(buf: ArrayBuffer | ArrayBufferView, count: number): StructValues[]
     /**
      * Pack a run of structs back to back into a buffer the caller owns,
      * without a buffer per element. Padding between fields keeps whatever
@@ -2332,11 +2332,11 @@ declare module "tjs:ffi" {
       objects: readonly StructValues[],
       buf: ArrayBuffer | ArrayBufferView,
       offset?: number,
-    ): void;
+    ): void
     /** Size of the struct in bytes, padding included. */
-    readonly size: number;
+    readonly size: number
     /** Alignment of the struct in bytes. */
-    readonly align: number;
+    readonly align: number
     /**
      * The fields as `[ name, type ]` pairs, with each type resolved to a
      * type object — a string alias appears as the {@link types} entry it
@@ -2344,12 +2344,12 @@ declare module "tjs:ffi" {
      * `'<element>[]'`. Fields dropped by a
      * {@link StructFieldOptions.condition} are not listed.
      */
-    readonly fields: Array<[name: string, type: { readonly name: string }]>;
+    readonly fields: Array<[name: string, type: { readonly name: string }]>
     /**
      * The layout, field by field: the offsets, sizes and type names libffi
      * computed. The place to look when a struct does not agree with C.
      */
-    describe(): StructFieldInfo[];
+    describe(): StructFieldInfo[]
   }
 
   /**
@@ -2375,7 +2375,7 @@ declare module "tjs:ffi" {
    *
    * @param fields - `[ name, type ]` or `[ name, type, options ]` entries.
    */
-  export function defineStruct(fields: readonly StructField[]): StructDef;
+  export function defineStruct(fields: readonly StructField[]): StructDef
 
   /**
    * Describe a C enum as a name -> value mapping, for use as a
@@ -2403,7 +2403,7 @@ declare module "tjs:ffi" {
    *               `types.sint` (C's `int`), which is also the only default
    *               under which a negative enumerator round trips.
    */
-  export function defineEnum(members: Record<string, number>, type?: TypeOrAlias): EnumDef;
+  export function defineEnum(members: Record<string, number>, type?: TypeOrAlias): EnumDef
 
   /** Options for {@link allocStruct}. */
   export interface AllocStructOptions {
@@ -2413,7 +2413,7 @@ declare module "tjs:ffi" {
      * {@link StructFieldOptions.lengthOf} field pointing at it — for a
      * `'cstring'` field the count is a number of bytes.
      */
-    lengths?: Record<string, number>;
+    lengths?: Record<string, number>
   }
 
   /** What {@link allocStruct} hands back. */
@@ -2423,13 +2423,13 @@ declare module "tjs:ffi" {
      * array field already written. Pass them where C wants a
      * `struct foo *`, then {@link StructDef.unpack} them to read the result.
      */
-    bytes: Uint8Array;
+    bytes: Uint8Array
     /**
      * The element buffer allocated for each field named in
      * {@link AllocStructOptions.lengths} — the very memory the struct points
      * at, not a copy.
      */
-    arrays: Record<string, Uint8Array>;
+    arrays: Record<string, Uint8Array>
   }
 
   /**
@@ -2455,17 +2455,17 @@ declare module "tjs:ffi" {
    * @param def - The struct to allocate.
    * @param options - Which array fields to allocate room for.
    */
-  export function allocStruct(def: StructDef, options?: AllocStructOptions): AllocatedStruct;
+  export function allocStruct(def: StructDef, options?: AllocStructOptions): AllocatedStruct
 
-  export function errno(): number;
-  export function strerror(err?: number): string;
+  export function errno(): number
+  export function strerror(err?: number): string
   export class JSCallback<RT = unknown, AT extends unknown[] = unknown[]> {
     constructor(
       rtype: SimpleType<RT>,
       argtypes: { [key in keyof AT]: SimpleType<AT[key]> },
       func: (...args: AT) => RT,
-    );
-    readonly addr: NativePointer;
+    )
+    readonly addr: NativePointer
   }
 
   /**
@@ -2476,61 +2476,61 @@ declare module "tjs:ffi" {
    * equivalent {@link types} object always marshal to the same JS type.
    */
   export type TypeAliasTypeMap = {
-    readonly void: typeof types.void;
-    readonly u8: typeof types.uint8;
-    readonly uint8: typeof types.uint8;
-    readonly uint8_t: typeof types.uint8;
-    readonly i8: typeof types.sint8;
-    readonly sint8: typeof types.sint8;
-    readonly int8_t: typeof types.sint8;
-    readonly u16: typeof types.uint16;
-    readonly uint16: typeof types.uint16;
-    readonly uint16_t: typeof types.uint16;
-    readonly i16: typeof types.sint16;
-    readonly sint16: typeof types.sint16;
-    readonly int16_t: typeof types.sint16;
-    readonly u32: typeof types.uint32;
-    readonly uint32: typeof types.uint32;
-    readonly uint32_t: typeof types.uint32;
-    readonly int: typeof types.sint32;
-    readonly i32: typeof types.sint32;
-    readonly sint32: typeof types.sint32;
-    readonly int32_t: typeof types.sint32;
-    readonly u64: typeof types.uint64;
-    readonly uint64: typeof types.uint64;
-    readonly uint64_t: typeof types.uint64;
-    readonly i64: typeof types.sint64;
-    readonly sint64: typeof types.sint64;
-    readonly int64_t: typeof types.sint64;
-    readonly f32: typeof types.float;
-    readonly float: typeof types.float;
-    readonly f64: typeof types.double;
-    readonly double: typeof types.double;
-    readonly pointer: typeof types.pointer;
-    readonly ptr: typeof types.pointer;
-    readonly string: typeof types.string;
-    readonly cstring: typeof types.string;
-    readonly buffer: typeof types.buffer;
-    readonly bool_u8: typeof types.bool_u8;
-    readonly bool_u32: typeof types.bool_u32;
-    readonly uchar: typeof types.uchar;
-    readonly schar: typeof types.schar;
-    readonly char: typeof types.schar;
-    readonly ushort: typeof types.ushort;
-    readonly sshort: typeof types.sshort;
-    readonly uint: typeof types.uint;
-    readonly sint: typeof types.sint;
-    readonly ulong: typeof types.ulong;
-    readonly slong: typeof types.slong;
-    readonly long: typeof types.slong;
-    readonly size_t: typeof types.size;
-    readonly ssize_t: typeof types.ssize;
-  };
+    readonly void: typeof types.void
+    readonly u8: typeof types.uint8
+    readonly uint8: typeof types.uint8
+    readonly uint8_t: typeof types.uint8
+    readonly i8: typeof types.sint8
+    readonly sint8: typeof types.sint8
+    readonly int8_t: typeof types.sint8
+    readonly u16: typeof types.uint16
+    readonly uint16: typeof types.uint16
+    readonly uint16_t: typeof types.uint16
+    readonly i16: typeof types.sint16
+    readonly sint16: typeof types.sint16
+    readonly int16_t: typeof types.sint16
+    readonly u32: typeof types.uint32
+    readonly uint32: typeof types.uint32
+    readonly uint32_t: typeof types.uint32
+    readonly int: typeof types.sint32
+    readonly i32: typeof types.sint32
+    readonly sint32: typeof types.sint32
+    readonly int32_t: typeof types.sint32
+    readonly u64: typeof types.uint64
+    readonly uint64: typeof types.uint64
+    readonly uint64_t: typeof types.uint64
+    readonly i64: typeof types.sint64
+    readonly sint64: typeof types.sint64
+    readonly int64_t: typeof types.sint64
+    readonly f32: typeof types.float
+    readonly float: typeof types.float
+    readonly f64: typeof types.double
+    readonly double: typeof types.double
+    readonly pointer: typeof types.pointer
+    readonly ptr: typeof types.pointer
+    readonly string: typeof types.string
+    readonly cstring: typeof types.string
+    readonly buffer: typeof types.buffer
+    readonly bool_u8: typeof types.bool_u8
+    readonly bool_u32: typeof types.bool_u32
+    readonly uchar: typeof types.uchar
+    readonly schar: typeof types.schar
+    readonly char: typeof types.schar
+    readonly ushort: typeof types.ushort
+    readonly sshort: typeof types.sshort
+    readonly uint: typeof types.uint
+    readonly sint: typeof types.sint
+    readonly ulong: typeof types.ulong
+    readonly slong: typeof types.slong
+    readonly long: typeof types.slong
+    readonly size_t: typeof types.size
+    readonly ssize_t: typeof types.ssize
+  }
 
   /** Type conversion map (FFI type alias -> JS type) */
   export type TypeAliasMap = {
-    readonly [K in keyof TypeAliasTypeMap]: ReturnType<TypeAliasTypeMap[K]["fromBuffer"]>;
-  };
+    readonly [K in keyof TypeAliasTypeMap]: ReturnType<TypeAliasTypeMap[K]['fromBuffer']>
+  }
 
   /**
    * String aliases for FFI types. Can be used in {@link dlopen} symbol definitions
@@ -2539,8 +2539,8 @@ declare module "tjs:ffi" {
    * Supports short (`i32`, `u8`, `f64`, `ptr`), C-style (`int`, `char`, `double`),
    * and stdint-style (`uint32_t`, `int64_t`) names.
    */
-  export type TypeAlias = keyof TypeAliasMap;
-  export type TypeOrAlias = SimpleType | TypeAlias;
+  export type TypeAlias = keyof TypeAliasMap
+  export type TypeOrAlias = SimpleType | TypeAlias
 
   /**
    * Describes a native symbol for use with {@link dlopen}.
@@ -2558,20 +2558,20 @@ declare module "tjs:ffi" {
      * Set it to bind one C symbol more than once — a variadic function needs
      * a binding per arity — or to expose a C name under a friendlier one.
      */
-    name?: string;
+    name?: string
     /**
      * When `true`, a symbol that cannot be resolved is left out of
      * `symbols` instead of making the whole {@link dlopen} throw — use
      * `'foo' in symbols` to find out whether this build of the library has
      * it. Only resolution is affected; any other failure still throws.
      */
-    optional?: boolean;
+    optional?: boolean
     /** Argument types. Defaults to `[]` (no arguments) if omitted. */
-    args?: TypeOrAlias[];
+    args?: TypeOrAlias[]
     /** Return type. Defaults to `'void'` if omitted. */
-    returns?: TypeOrAlias;
+    returns?: TypeOrAlias
     /** Number of fixed arguments for variadic functions. */
-    fixed?: number;
+    fixed?: number
     /**
      * Type of a global variable. The symbol binds to a level-1
      * {@link Pointer} at the variable's address instead of a callable, so
@@ -2582,25 +2582,25 @@ declare module "tjs:ffi" {
      * Mutually exclusive with `args` and `returns`; an entry carrying both
      * throws a `TypeError`.
      */
-    type?: TypeOrAlias;
+    type?: TypeOrAlias
   }
 
   export type MapToJsType<T extends TypeOrAlias | undefined> = T extends TypeAlias
     ? TypeAliasMap[T]
     : T extends SimpleType
-      ? ReturnType<T["fromBuffer"]>
-      : void;
+      ? ReturnType<T['fromBuffer']>
+      : void
 
   export type MapArrayToJsType<T extends TypeOrAlias[]> = {
-    [key in keyof T]: MapToJsType<T[key]>;
-  };
+    [key in keyof T]: MapToJsType<T[key]>
+  }
 
   /** What a single {@link DlopenSymbol} binds to: a Pointer, or a callable. */
-  export type MapSymbolToJsValue<S extends DlopenSymbol> = S["type"] extends TypeOrAlias
-    ? Pointer<MapToJsType<S["type"]>, 1>
-    : S["args"] extends TypeOrAlias[]
-      ? (...args: MapArrayToJsType<S["args"]>) => MapToJsType<S["returns"]>
-      : () => MapToJsType<S["returns"]>;
+  export type MapSymbolToJsValue<S extends DlopenSymbol> = S['type'] extends TypeOrAlias
+    ? Pointer<MapToJsType<S['type']>, 1>
+    : S['args'] extends TypeOrAlias[]
+      ? (...args: MapArrayToJsType<S['args']>) => MapToJsType<S['returns']>
+      : () => MapToJsType<S['returns']>
 
   export interface DlopenResult<T extends Record<string, DlopenSymbol>> extends Disposable {
     /**
@@ -2609,15 +2609,15 @@ declare module "tjs:ffi" {
      * declared `optional` is absent when its symbol did not resolve.
      */
     symbols: {
-      [K in keyof T as T[K]["optional"] extends true ? never : K]: MapSymbolToJsValue<T[K]>;
+      [K in keyof T as T[K]['optional'] extends true ? never : K]: MapSymbolToJsValue<T[K]>
     } & {
-      [K in keyof T as T[K]["optional"] extends true ? K : never]?: MapSymbolToJsValue<T[K]>;
-    };
+      [K in keyof T as T[K]['optional'] extends true ? K : never]?: MapSymbolToJsValue<T[K]>
+    }
     /**
      * Close the shared library handle. Aliased as `Symbol.dispose`, so
      * `using lib = dlopen(...)` closes it at scope exit.
      */
-    close(): void;
+    close(): void
   }
 
   /**
@@ -2646,7 +2646,7 @@ declare module "tjs:ffi" {
   export function dlopen<T extends Record<string, DlopenSymbol>>(
     path: string,
     symbols: T,
-  ): DlopenResult<T>;
+  ): DlopenResult<T>
 
   /** Result of {@link dlopenCProto}. */
   export interface DlopenCProtoResult extends Disposable {
@@ -2655,7 +2655,7 @@ declare module "tjs:ffi" {
      * The header is parsed at runtime, so the signatures are not known to
      * TypeScript.
      */
-    symbols: Record<string, (...args: any[]) => any>;
+    symbols: Record<string, (...args: any[]) => any>
     /**
      * The types the header declared — structs, typedefs, and the pointer
      * types derived from them — keyed by the name they were declared under:
@@ -2666,12 +2666,12 @@ declare module "tjs:ffi" {
      * Use these to build arguments, e.g.
      * `Pointer.createRef(types.get('struct test'), { a: 1 })`.
      */
-    types: Map<string, SimpleType>;
+    types: Map<string, SimpleType>
     /**
      * Close the shared library handle. Aliased as `Symbol.dispose`, so
      * `using lib = dlopenCProto(...)` closes it at scope exit.
      */
-    close(): void;
+    close(): void
   }
 
   /**
@@ -2698,7 +2698,7 @@ declare module "tjs:ffi" {
    * platform's C and math libraries, whose file names differ per platform.
    * @param header - C declarations: function prototypes, structs, typedefs.
    */
-  export function dlopenCProto(path: string, header: string): DlopenCProtoResult;
+  export function dlopenCProto(path: string, header: string): DlopenCProtoResult
 
   /**
    * Default export: the module namespace object, with every named export as a
@@ -2706,30 +2706,30 @@ declare module "tjs:ffi" {
    * `import { dlopen } from 'tjs:ffi'` are supported.
    */
   const _default: {
-    AdvancedType: typeof AdvancedType;
-    Pointer: typeof Pointer;
-    PointerType: typeof PointerType;
-    StructType: typeof StructType;
-    ArrayType: typeof ArrayType;
-    StaticStringType: typeof StaticStringType;
-    defineStruct: typeof defineStruct;
-    defineEnum: typeof defineEnum;
-    allocStruct: typeof allocStruct;
-    JSCallback: typeof JSCallback;
-    ExternalArrayBuffer: typeof ExternalArrayBuffer;
-    types: typeof types;
-    read: typeof read;
-    suffix: typeof suffix;
-    errno: typeof errno;
-    strerror: typeof strerror;
-    bufferToString: typeof bufferToString;
-    stringToBuffer: typeof stringToBuffer;
-    bufferToPointer: typeof bufferToPointer;
-    createPointer: typeof createPointer;
-    dlopen: typeof dlopen;
-    dlopenCProto: typeof dlopenCProto;
-  };
-  export default _default;
+    AdvancedType: typeof AdvancedType
+    Pointer: typeof Pointer
+    PointerType: typeof PointerType
+    StructType: typeof StructType
+    ArrayType: typeof ArrayType
+    StaticStringType: typeof StaticStringType
+    defineStruct: typeof defineStruct
+    defineEnum: typeof defineEnum
+    allocStruct: typeof allocStruct
+    JSCallback: typeof JSCallback
+    ExternalArrayBuffer: typeof ExternalArrayBuffer
+    types: typeof types
+    read: typeof read
+    suffix: typeof suffix
+    errno: typeof errno
+    strerror: typeof strerror
+    bufferToString: typeof bufferToString
+    stringToBuffer: typeof stringToBuffer
+    bufferToPointer: typeof bufferToPointer
+    createPointer: typeof createPointer
+    dlopen: typeof dlopen
+    dlopenCProto: typeof dlopenCProto
+  }
+  export default _default
 }
 
 // ---- getopts.d.ts ------------------------------------------------
@@ -2755,27 +2755,27 @@ declare module "tjs:ffi" {
  * @module tjs:getopts
  */
 
-declare module "tjs:getopts" {
+declare module 'tjs:getopts' {
   export interface ParsedOptions {
     /** Positional (non-option) arguments, in order. */
-    _: string[];
+    _: string[]
     /** Parsed option values, keyed by option name (and any aliases). */
-    [key: string]: any;
+    [key: string]: any
   }
 
   export interface Options {
     /** Map of option name to one or more aliases; aliases share the same value. */
-    alias?: { [key: string]: string | string[] };
+    alias?: { [key: string]: string | string[] }
     /** Option names to always coerce to strings (e.g. `--port 80` yields `"80"`). */
-    string?: string[];
+    string?: string[]
     /** Option names to always treat as booleans, so the following token is not consumed as a value. */
-    boolean?: string[];
+    boolean?: string[]
     /** Map of option name to default value, used when the option is absent. */
-    default?: { [key: string]: any };
+    default?: { [key: string]: any }
     /** Callback invoked for each unrecognized option; return `false` to drop it, `true` (default) to keep it. */
-    unknown?: (optionName: string) => boolean;
+    unknown?: (optionName: string) => boolean
     /** When `true`, the first positional argument and everything after it are pushed into `_`. */
-    stopEarly?: boolean;
+    stopEarly?: boolean
   }
 
   /**
@@ -2783,9 +2783,9 @@ declare module "tjs:getopts" {
    * @param options Parsing options (configuration).
    * @returns The parsed arguments.
    */
-  function getoptsFunc(argv: string[], options?: Options): ParsedOptions;
+  function getoptsFunc(argv: string[], options?: Options): ParsedOptions
 
-  export default getoptsFunc;
+  export default getoptsFunc
 }
 
 // ---- hashing.d.ts ------------------------------------------------
@@ -2806,20 +2806,20 @@ declare module "tjs:getopts" {
  * @module tjs:hashing
  */
 
-declare module "tjs:hashing" {
+declare module 'tjs:hashing' {
   export type HashType =
-    | "md5"
-    | "sha1"
-    | "sha256"
-    | "sha224"
-    | "sha512"
-    | "sha384"
-    | "sha512_256"
-    | "sha512_224"
-    | "sha3_512"
-    | "sha3_384"
-    | "sha3_256"
-    | "sha3_224";
+    | 'md5'
+    | 'sha1'
+    | 'sha256'
+    | 'sha224'
+    | 'sha512'
+    | 'sha384'
+    | 'sha512_256'
+    | 'sha512_224'
+    | 'sha3_512'
+    | 'sha3_384'
+    | 'sha3_256'
+    | 'sha3_224'
 
   export interface HashObj {
     /**
@@ -2827,19 +2827,19 @@ declare module "tjs:hashing" {
      * incrementally. Accepts a string (UTF-8 encoded) or raw bytes.
      * Returns the same object so calls can be chained.
      */
-    update(data: string | Uint8Array): HashObj;
+    update(data: string | Uint8Array): HashObj
 
     /** Finalize the hash and return it as a lowercase hex string. */
-    digest(): string;
+    digest(): string
 
     /** Finalize the hash and return the raw digest bytes. */
-    bytes(): Uint8Array;
+    bytes(): Uint8Array
   }
 
   /** Array of all supported hash algorithm names (the keys accepted by {@link createHash}). */
-  export const SUPPORTED_TYPES: readonly HashType[];
+  export const SUPPORTED_TYPES: readonly HashType[]
 
-  export function createHash(type: HashType): HashObj;
+  export function createHash(type: HashType): HashObj
 }
 
 // ---- ipaddr.d.ts -------------------------------------------------
@@ -2862,34 +2862,34 @@ declare module "tjs:hashing" {
  * @module tjs:ipaddr
  */
 
-declare module "tjs:ipaddr" {
+declare module 'tjs:ipaddr' {
   type IPvXRangeDefaults =
-    | "unicast"
-    | "unspecified"
-    | "multicast"
-    | "linkLocal"
-    | "loopback"
-    | "reserved";
-  type IPv4Range = IPvXRangeDefaults | "broadcast" | "carrierGradeNat" | "private";
+    | 'unicast'
+    | 'unspecified'
+    | 'multicast'
+    | 'linkLocal'
+    | 'loopback'
+    | 'reserved'
+  type IPv4Range = IPvXRangeDefaults | 'broadcast' | 'carrierGradeNat' | 'private'
   type IPv6Range =
     | IPvXRangeDefaults
-    | "uniqueLocal"
-    | "ipv4Mapped"
-    | "rfc6145"
-    | "rfc6052"
-    | "6to4"
-    | "teredo";
+    | 'uniqueLocal'
+    | 'ipv4Mapped'
+    | 'rfc6145'
+    | 'rfc6052'
+    | '6to4'
+    | 'teredo'
 
   interface RangeList<T> {
-    [name: string]: [T, number] | [T, number][];
+    [name: string]: [T, number] | [T, number][]
   }
 
   // Common methods/properties for IPv4 and IPv6 classes.
   class IP {
-    prefixLengthFromSubnetMask(): number | null;
-    toByteArray(): number[];
-    toNormalizedString(): string;
-    toString(): string;
+    prefixLengthFromSubnetMask(): number | null
+    toByteArray(): number[]
+    toNormalizedString(): string
+    toString(): string
   }
 
   // NOTE: `tjs:ipaddr` exposes a single default export (the ipaddr.js object).
@@ -2898,43 +2898,43 @@ declare module "tjs:ipaddr" {
   // exports (importing them by name throws at runtime).
 
   class IPv4 extends IP {
-    static broadcastAddressFromCIDR(addr: string): IPv4;
-    static isIPv4(addr: string): boolean;
-    static isValidFourPartDecimal(addr: string): boolean;
-    static isValid(addr: string): boolean;
-    static networkAddressFromCIDR(addr: string): IPv4;
-    static parse(addr: string): IPv4;
-    static parseCIDR(addr: string): [IPv4, number];
-    static subnetMaskFromPrefixLength(prefix: number): IPv4;
-    constructor(octets: number[]);
-    octets: number[];
+    static broadcastAddressFromCIDR(addr: string): IPv4
+    static isIPv4(addr: string): boolean
+    static isValidFourPartDecimal(addr: string): boolean
+    static isValid(addr: string): boolean
+    static networkAddressFromCIDR(addr: string): IPv4
+    static parse(addr: string): IPv4
+    static parseCIDR(addr: string): [IPv4, number]
+    static subnetMaskFromPrefixLength(prefix: number): IPv4
+    constructor(octets: number[])
+    octets: number[]
 
-    kind(): "ipv4";
-    match(what: IPv4 | IPv6 | [IPv4 | IPv6, number], bits?: number): boolean;
-    range(): IPv4Range;
-    subnetMatch(rangeList: RangeList<IPv4>, defaultName?: string): string;
-    toIPv4MappedAddress(): IPv6;
+    kind(): 'ipv4'
+    match(what: IPv4 | IPv6 | [IPv4 | IPv6, number], bits?: number): boolean
+    range(): IPv4Range
+    subnetMatch(rangeList: RangeList<IPv4>, defaultName?: string): string
+    toIPv4MappedAddress(): IPv6
   }
 
   class IPv6 extends IP {
-    static broadcastAddressFromCIDR(addr: string): IPv6;
-    static isIPv6(addr: string): boolean;
-    static isValid(addr: string): boolean;
-    static networkAddressFromCIDR(addr: string): IPv6;
-    static parse(addr: string): IPv6;
-    static parseCIDR(addr: string): [IPv6, number];
-    static subnetMaskFromPrefixLength(prefix: number): IPv6;
-    constructor(parts: number[]);
-    parts: number[];
-    zoneId?: string;
+    static broadcastAddressFromCIDR(addr: string): IPv6
+    static isIPv6(addr: string): boolean
+    static isValid(addr: string): boolean
+    static networkAddressFromCIDR(addr: string): IPv6
+    static parse(addr: string): IPv6
+    static parseCIDR(addr: string): [IPv6, number]
+    static subnetMaskFromPrefixLength(prefix: number): IPv6
+    constructor(parts: number[])
+    parts: number[]
+    zoneId?: string
 
-    isIPv4MappedAddress(): boolean;
-    kind(): "ipv6";
-    match(what: IPv4 | IPv6 | [IPv4 | IPv6, number], bits?: number): boolean;
-    range(): IPv6Range;
-    subnetMatch(rangeList: RangeList<IPv6>, defaultName?: string): string;
-    toIPv4Address(): IPv4;
-    toRFC5952String(): string;
+    isIPv4MappedAddress(): boolean
+    kind(): 'ipv6'
+    match(what: IPv4 | IPv6 | [IPv4 | IPv6, number], bits?: number): boolean
+    range(): IPv6Range
+    subnetMatch(rangeList: RangeList<IPv6>, defaultName?: string): string
+    toIPv4Address(): IPv4
+    toRFC5952String(): string
   }
 
   /**
@@ -2943,27 +2943,27 @@ declare module "tjs:ipaddr" {
    */
   const ipaddr: {
     /** Build an address from a byte array (4 bytes for IPv4, 16 for IPv6). */
-    fromByteArray(bytes: number[]): IPv4 | IPv6;
+    fromByteArray(bytes: number[]): IPv4 | IPv6
     /** Returns `true` if the string is a valid IPv4 or IPv6 address. */
-    isValid(addr: string): boolean;
+    isValid(addr: string): boolean
     /** Parse an IPv4 or IPv6 address, throwing on invalid input. */
-    parse(addr: string): IPv4 | IPv6;
+    parse(addr: string): IPv4 | IPv6
     /** Parse an address in CIDR notation, returning `[address, prefixLength]`. */
-    parseCIDR(mask: string): [IPv4 | IPv6, number];
+    parseCIDR(mask: string): [IPv4 | IPv6, number]
     /** Parse an address, converting IPv4-mapped IPv6 addresses to IPv4. */
-    process(addr: string): IPv4 | IPv6;
+    process(addr: string): IPv4 | IPv6
     /** Match an address against a list of named ranges. */
-    subnetMatch(addr: IPv4 | IPv6, rangeList: RangeList<IPv4 | IPv6>, defaultName?: string): string;
-    readonly IPv4: typeof IPv4;
-    readonly IPv6: typeof IPv6;
-  };
+    subnetMatch(addr: IPv4 | IPv6, rangeList: RangeList<IPv4 | IPv6>, defaultName?: string): string
+    readonly IPv4: typeof IPv4
+    readonly IPv6: typeof IPv6
+  }
 
   // Type-only exports: these classes are reachable as members of the default
   // export at runtime, but exporting their *types* lets TypeScript consumers
   // reference them (e.g. `import type { IPv4 } from 'tjs:ipaddr'`).
-  export type { IP, IPv4, IPv6, RangeList, IPvXRangeDefaults, IPv4Range, IPv6Range };
+  export type { IP, IPv4, IPv6, RangeList, IPvXRangeDefaults, IPv4Range, IPv6Range }
 
-  export default ipaddr;
+  export default ipaddr
 }
 
 // ---- path.d.ts ---------------------------------------------------
@@ -2984,37 +2984,37 @@ declare module "tjs:ipaddr" {
  * @module tjs:path
  */
 
-declare module "tjs:path" {
+declare module 'tjs:path' {
   export interface IPathObject {
-    dir: string;
-    root: string;
-    base: string;
-    name: string;
-    ext: string;
+    dir: string
+    root: string
+    base: string
+    name: string
+    ext: string
   }
 
   export interface IPath {
-    readonly delimiter: string;
-    readonly sep: string;
+    readonly delimiter: string
+    readonly sep: string
 
-    basename(path: string): string;
-    dirname(path: string): string;
-    extname(path: string): string;
-    format(pathObj: IPathObject): string;
-    isAbsolute(path: string): boolean;
-    join(...paths: string[]): string;
-    normalize(path: string): string;
-    parse(path: string): IPathObject;
-    relative(from: string, to: string): string;
-    resolve(...paths: string[]): string;
-    toNamespacedPath(path: string): string;
+    basename(path: string): string
+    dirname(path: string): string
+    extname(path: string): string
+    format(pathObj: IPathObject): string
+    isAbsolute(path: string): boolean
+    join(...paths: string[]): string
+    normalize(path: string): string
+    parse(path: string): IPathObject
+    relative(from: string, to: string): string
+    resolve(...paths: string[]): string
+    toNamespacedPath(path: string): string
   }
 
-  export const posix: IPath;
-  export const win32: IPath;
+  export const posix: IPath
+  export const win32: IPath
 
-  const path: IPath;
-  export default path;
+  const path: IPath
+  export default path
 }
 
 // ---- posix-socket.d.ts -------------------------------------------
@@ -3038,122 +3038,122 @@ declare module "tjs:path" {
  *
  * @module tjs:posix-socket
  */
-declare module "tjs:posix-socket" {
+declare module 'tjs:posix-socket' {
   export class PosixSocket {
-    constructor(domain: number, type: number, protocol: number);
+    constructor(domain: number, type: number, protocol: number)
 
     readonly info: {
-      socket?: { domain: number; type: number; protocol: number };
-    };
-    readonly fileno: number;
-    readonly polling: boolean;
+      socket?: { domain: number; type: number; protocol: number }
+    }
+    readonly fileno: number
+    readonly polling: boolean
 
-    bind(addr: Uint8Array): void;
-    connect(addr: Uint8Array): void;
-    listen(backlog: number): void;
-    accept(): PosixSocket;
+    bind(addr: Uint8Array): void
+    connect(addr: Uint8Array): void
+    listen(backlog: number): void
+    accept(): PosixSocket
     sendmsg(
       addr: Uint8Array | undefined,
       control: Uint8Array | undefined,
       flags: number,
       ...data: Uint8Array[]
-    ): number;
-    recv(size: number): Uint8Array;
-    recvmsg(size: number): { data: Uint8Array; addr: Uint8Array };
+    ): number
+    recv(size: number): Uint8Array
+    recvmsg(size: number): { data: Uint8Array; addr: Uint8Array }
     recvmsg(
       size: number,
       controllen: number,
-    ): { data: Uint8Array; addr: Uint8Array; control: Uint8Array };
+    ): { data: Uint8Array; addr: Uint8Array; control: Uint8Array }
     /**
      * Closes the socket. Idempotent.
      *
      * Aliased as `Symbol.dispose`, so `using sock = new PosixSocket(...)`
      * closes the socket at scope exit.
      */
-    close(): void;
-    setopt(level: number, name: number, value: Uint8Array): void;
+    close(): void
+    setopt(level: number, name: number, value: Uint8Array): void
     /**
      * By default 128byte are reserved for the option, provide size argument for larger buffer or to save memory.
      */
-    getopt(level: number, name: number, size?: number): Uint8Array;
-    read(size: number): Uint8Array;
-    write(data: Uint8Array): number;
+    getopt(level: number, name: number, size?: number): Uint8Array
+    read(size: number): Uint8Array
+    write(data: Uint8Array): number
 
     poll(cbs: {
-      all?: (events: number) => void;
-      read?: (events: number) => void;
-      write?: (events: number) => void;
-      disconnect?: (events: number) => void;
-      prioritized?: (events: number) => void;
-      error?: (errcode: number) => void;
-    }): void;
-    stopPoll(): void;
+      all?: (events: number) => void
+      read?: (events: number) => void
+      write?: (events: number) => void
+      disconnect?: (events: number) => void
+      prioritized?: (events: number) => void
+      error?: (errcode: number) => void
+    }): void
+    stopPoll(): void
 
     static readonly defines: {
-      AF_INET: number;
-      AF_INET6: number;
+      AF_INET: number
+      AF_INET6: number
       /** only on platforms supporting AF_NETLINK */
-      AF_NETLINK: number;
+      AF_NETLINK: number
       /** only on platforms supporting AF_PACKET */
-      AF_PACKET: number;
+      AF_PACKET: number
       /** only on platforms supporting AF_UNIX */
-      AF_UNIX: number;
+      AF_UNIX: number
 
-      SOCK_STREAM: number;
-      SOCK_DGRAM: number;
-      SOCK_RAW: number;
-      SOCK_SEQPACKET: number;
-      SOCK_RDM: number;
+      SOCK_STREAM: number
+      SOCK_DGRAM: number
+      SOCK_RAW: number
+      SOCK_SEQPACKET: number
+      SOCK_RDM: number
 
-      SOL_SOCKET: number;
-      SOL_PACKET: number;
-      SOL_NETLINK: number;
+      SOL_SOCKET: number
+      SOL_PACKET: number
+      SOL_NETLINK: number
 
-      SO_REUSEADDR: number;
-      SO_KEEPALIVE: number;
-      SO_LINGER: number;
-      SO_BROADCAST: number;
-      SO_OOBINLINE: number;
-      SO_RCVBUF: number;
-      SO_SNDBUF: number;
-      SO_RCVTIMEO: number;
-      SO_SNDTIMEO: number;
-      SO_ERROR: number;
-      SO_TYPE: number;
-      SO_DEBUG: number;
-      SO_DONTROUTE: number;
-      SO_SNDBUFFORCE: number;
-      SO_RCVBUFFORCE: number;
-      SO_NO_CHECK: number;
-      SO_PRIORITY: number;
-      SO_BSDCOMPAT: number;
-      SO_REUSEPORT: number;
+      SO_REUSEADDR: number
+      SO_KEEPALIVE: number
+      SO_LINGER: number
+      SO_BROADCAST: number
+      SO_OOBINLINE: number
+      SO_RCVBUF: number
+      SO_SNDBUF: number
+      SO_RCVTIMEO: number
+      SO_SNDTIMEO: number
+      SO_ERROR: number
+      SO_TYPE: number
+      SO_DEBUG: number
+      SO_DONTROUTE: number
+      SO_SNDBUFFORCE: number
+      SO_RCVBUFFORCE: number
+      SO_NO_CHECK: number
+      SO_PRIORITY: number
+      SO_BSDCOMPAT: number
+      SO_REUSEPORT: number
 
-      IPPROTO_IP: number;
-      IPPROTO_IPV6: number;
-      IPPROTO_ICMP: number;
-      IPPROTO_TCP: number;
-      IPPROTO_UDP: number;
-    };
-    static createFromFD(fd: number): PosixSocket;
-    static ip4ToBuf(ipstr: string): Uint8Array;
-    static createSockaddrIn(ip: string, port: number): Uint8Array;
+      IPPROTO_IP: number
+      IPPROTO_IPV6: number
+      IPPROTO_ICMP: number
+      IPPROTO_TCP: number
+      IPPROTO_UDP: number
+    }
+    static createFromFD(fd: number): PosixSocket
+    static ip4ToBuf(ipstr: string): Uint8Array
+    static createSockaddrIn(ip: string, port: number): Uint8Array
     static readonly pollEvents: {
-      READABLE: number;
-      WRITABLE: number;
-      DISCONNECT: number;
-      PRIORITIZED: number;
-    };
+      READABLE: number
+      WRITABLE: number
+      DISCONNECT: number
+      PRIORITIZED: number
+    }
 
-    static indextoname(index: number): string;
-    static nametoindex(name: string): number;
+    static indextoname(index: number): string
+    static nametoindex(name: string): number
 
     /**
      * Caculates internet checksum: the 16-bit ones' complement of the ones' complement sum of all 16-bit words in the buffer.
      * Used in ipv4, udp, tcp, icmp...
      * @param buf
      */
-    static checksum(buf: Uint8Array): number;
+    static checksum(buf: Uint8Array): number
   }
   export interface PosixSocket extends Disposable {}
 }
@@ -3180,15 +3180,15 @@ declare module "tjs:posix-socket" {
  * @module tjs:readline
  */
 
-declare module "tjs:readline" {
+declare module 'tjs:readline' {
   /**
    * Result returned by a completer function.
    */
   export interface CompleterResult {
     /** Array of completion candidates. */
-    completions: string[];
+    completions: string[]
     /** The substring being completed (used to determine how much to replace). */
-    substring?: string;
+    substring?: string
   }
 
   /**
@@ -3196,9 +3196,9 @@ declare module "tjs:readline" {
    */
   export interface ColorToken {
     /** The text content of the token. */
-    text: string;
+    text: string
     /** ANSI escape sequence to apply as style (e.g. '\x1b[31m'). */
-    style?: string;
+    style?: string
   }
 
   /**
@@ -3206,21 +3206,21 @@ declare module "tjs:readline" {
    */
   export interface InterfaceOptions {
     /** The input stream to read from. */
-    input: ReadableStream<Uint8Array>;
+    input: ReadableStream<Uint8Array>
     /** The output stream to write to. */
-    output: WritableStream<Uint8Array>;
+    output: WritableStream<Uint8Array>
     /** The prompt string to display. Default: `'> '`. */
-    prompt?: string;
+    prompt?: string
     /** Maximum number of history entries. Set to 0 to disable. Default: `100`. */
-    historySize?: number;
+    historySize?: number
     /** Whether the input is a terminal. Auto-detected from input if not specified. */
-    terminal?: boolean;
+    terminal?: boolean
     /** Async function called for tab completion. */
-    completer?: (line: string, cursor: number) => Promise<CompleterResult> | CompleterResult;
+    completer?: (line: string, cursor: number) => Promise<CompleterResult> | CompleterResult
     /** Function called to colorize the current line for display. */
-    colorize?: (line: string) => ColorToken[];
+    colorize?: (line: string) => ColorToken[]
     /** If true, Enter inserts a newline and Ctrl+D submits. Default: `false`. */
-    multiline?: boolean;
+    multiline?: boolean
   }
 
   /**
@@ -3232,13 +3232,13 @@ declare module "tjs:readline" {
    */
   export class ReadlineInterface {
     /** The current line buffer (read-only). */
-    readonly line: string;
+    readonly line: string
     /** The current cursor position in the line buffer (read-only). */
-    readonly cursor: number;
+    readonly cursor: number
     /** The history array. Can be read or replaced. */
-    history: string[];
+    history: string[]
     /** Whether multiline mode is enabled. */
-    multiline: boolean;
+    multiline: boolean
 
     /**
      * Read a single line from input.
@@ -3246,7 +3246,7 @@ declare module "tjs:readline" {
      * Displays the configured prompt and waits for the user to submit a line.
      * Returns `null` on EOF (Ctrl+D on empty line) or after {@link close} is called.
      */
-    readline(): Promise<string | null>;
+    readline(): Promise<string | null>
 
     /**
      * Display a one-shot prompt and read a line.
@@ -3255,7 +3255,7 @@ declare module "tjs:readline" {
      *
      * @param prompt The prompt to display.
      */
-    question(prompt: string): Promise<string | null>;
+    question(prompt: string): Promise<string | null>
 
     /**
      * Add an entry to the history.
@@ -3264,24 +3264,24 @@ declare module "tjs:readline" {
      *
      * @param entry The history entry to add.
      */
-    addHistoryEntry(entry: string): void;
+    addHistoryEntry(entry: string): void
 
     /**
      * Write text to the output stream.
      *
      * @param text The text to write.
      */
-    write(text: string): void;
+    write(text: string): void
 
     /** Clear the current line on the terminal. No-op if not a terminal. */
-    clearLine(): void;
+    clearLine(): void
 
     /**
      * Move the cursor by a delta on the terminal.
      *
      * @param dx Number of positions to move (positive = right, negative = left).
      */
-    moveCursor(dx: number): void;
+    moveCursor(dx: number): void
 
     /**
      * Close the interface.
@@ -3292,10 +3292,10 @@ declare module "tjs:readline" {
      * Aliased as `Symbol.dispose`, so `using rl = createInterface(...)`
      * closes the interface at scope exit.
      */
-    close(): void;
+    close(): void
 
     /** Async iterator that yields lines until EOF or close. */
-    [Symbol.asyncIterator](): AsyncIterableIterator<string>;
+    [Symbol.asyncIterator](): AsyncIterableIterator<string>
   }
   export interface ReadlineInterface extends Disposable {}
 
@@ -3306,38 +3306,38 @@ declare module "tjs:readline" {
    * Can be chained for compound styles: `c.bold.green('text')`.
    */
   export interface StyleFunction {
-    (text: string): string;
-    readonly bold: StyleFunction;
-    readonly dim: StyleFunction;
-    readonly italic: StyleFunction;
-    readonly underline: StyleFunction;
-    readonly inverse: StyleFunction;
-    readonly strikethrough: StyleFunction;
-    readonly black: StyleFunction;
-    readonly red: StyleFunction;
-    readonly green: StyleFunction;
-    readonly yellow: StyleFunction;
-    readonly blue: StyleFunction;
-    readonly magenta: StyleFunction;
-    readonly cyan: StyleFunction;
-    readonly white: StyleFunction;
-    readonly gray: StyleFunction;
-    readonly grey: StyleFunction;
-    readonly brightRed: StyleFunction;
-    readonly brightGreen: StyleFunction;
-    readonly brightYellow: StyleFunction;
-    readonly brightBlue: StyleFunction;
-    readonly brightMagenta: StyleFunction;
-    readonly brightCyan: StyleFunction;
-    readonly brightWhite: StyleFunction;
-    readonly bgBlack: StyleFunction;
-    readonly bgRed: StyleFunction;
-    readonly bgGreen: StyleFunction;
-    readonly bgYellow: StyleFunction;
-    readonly bgBlue: StyleFunction;
-    readonly bgMagenta: StyleFunction;
-    readonly bgCyan: StyleFunction;
-    readonly bgWhite: StyleFunction;
+    (text: string): string
+    readonly bold: StyleFunction
+    readonly dim: StyleFunction
+    readonly italic: StyleFunction
+    readonly underline: StyleFunction
+    readonly inverse: StyleFunction
+    readonly strikethrough: StyleFunction
+    readonly black: StyleFunction
+    readonly red: StyleFunction
+    readonly green: StyleFunction
+    readonly yellow: StyleFunction
+    readonly blue: StyleFunction
+    readonly magenta: StyleFunction
+    readonly cyan: StyleFunction
+    readonly white: StyleFunction
+    readonly gray: StyleFunction
+    readonly grey: StyleFunction
+    readonly brightRed: StyleFunction
+    readonly brightGreen: StyleFunction
+    readonly brightYellow: StyleFunction
+    readonly brightBlue: StyleFunction
+    readonly brightMagenta: StyleFunction
+    readonly brightCyan: StyleFunction
+    readonly brightWhite: StyleFunction
+    readonly bgBlack: StyleFunction
+    readonly bgRed: StyleFunction
+    readonly bgGreen: StyleFunction
+    readonly bgYellow: StyleFunction
+    readonly bgBlue: StyleFunction
+    readonly bgMagenta: StyleFunction
+    readonly bgCyan: StyleFunction
+    readonly bgWhite: StyleFunction
   }
 
   /**
@@ -3362,7 +3362,7 @@ declare module "tjs:readline" {
      * @param g Green component (0-255).
      * @param b Blue component (0-255).
      */
-    rgb(r: number, g: number, b: number): StyleFunction;
+    rgb(r: number, g: number, b: number): StyleFunction
     /**
      * Create a style function for an RGB background color.
      *
@@ -3370,16 +3370,16 @@ declare module "tjs:readline" {
      * @param g Green component (0-255).
      * @param b Blue component (0-255).
      */
-    bgRgb(r: number, g: number, b: number): StyleFunction;
+    bgRgb(r: number, g: number, b: number): StyleFunction
     /**
      * Strip all ANSI escape sequences from a string.
      *
      * @param str The string to strip.
      */
-    strip(str: string): string;
+    strip(str: string): string
     /** Whether color output is supported (checks `NO_COLOR` env and terminal). */
-    readonly isColorSupported: boolean;
-  };
+    readonly isColorSupported: boolean
+  }
 
   /**
    * Check whether color output is supported.
@@ -3387,7 +3387,7 @@ declare module "tjs:readline" {
    * Returns `false` if `NO_COLOR` environment variable is set,
    * `true` if `FORCE_COLOR` is set, otherwise checks if stdout is a terminal.
    */
-  export function isColorSupported(): boolean;
+  export function isColorSupported(): boolean
 
   /**
    * Create a new readline interface.
@@ -3411,13 +3411,13 @@ declare module "tjs:readline" {
    * rl.close();
    * ```
    */
-  export function createInterface(options: InterfaceOptions): ReadlineInterface;
+  export function createInterface(options: InterfaceOptions): ReadlineInterface
 
   const _default: {
-    createInterface: typeof createInterface;
-    c: typeof c;
-  };
-  export default _default;
+    createInterface: typeof createInterface
+    c: typeof c
+  }
+  export default _default
 }
 
 // ---- sqlite.d.ts -------------------------------------------------
@@ -3443,7 +3443,7 @@ declare module "tjs:readline" {
  *
  * @module tjs:sqlite
  */
-declare module "tjs:sqlite" {
+declare module 'tjs:sqlite' {
   export interface IStatement extends Disposable {
     /**
      * Runs the SQL statement, ignoring the result. This is commonly used for
@@ -3451,7 +3451,7 @@ declare module "tjs:sqlite" {
      *
      * @param args The bound parameters for the statement.
      */
-    run(...args: any[]): void;
+    run(...args: any[]): void
 
     /**
      * Runs the SQL statement, returning an array of objects with the name of the
@@ -3459,7 +3459,7 @@ declare module "tjs:sqlite" {
      *
      * @param args The bound parameters for the statement.
      */
-    all(...args: any[]): any[];
+    all(...args: any[]): any[]
 
     /**
      * Free all resources associated with this statement. No other function
@@ -3468,12 +3468,12 @@ declare module "tjs:sqlite" {
      * Aliased as `Symbol.dispose`, so `using stmt = db.prepare(...)`
      * finalizes the statement at scope exit.
      */
-    finalize(): void;
+    finalize(): void
 
     /**
      * Stringify the statement by expanding the SQL query.
      */
-    toString(): string;
+    toString(): string
   }
 
   export interface IDatabaseOptions {
@@ -3481,19 +3481,19 @@ declare module "tjs:sqlite" {
      * Whether the database needs to be created if it doesn't exist.
      * Defaults to `true`.
      */
-    create?: boolean;
+    create?: boolean
 
     /**
      * Whether the database should be open in read-only mode or not.
      * Defaults to `false`.
      */
-    readOnly?: boolean;
+    readOnly?: boolean
   }
 
   export interface ITransaction extends Function {
-    deferred: Function;
-    immediate: Function;
-    exclusive: Function;
+    deferred: Function
+    immediate: Function
+    exclusive: Function
   }
 
   export class Database {
@@ -3504,21 +3504,21 @@ declare module "tjs:sqlite" {
      * opens an in-memory database.
      * @param options Options when opening the database.
      */
-    constructor(dbName?: string, options?: IDatabaseOptions);
+    constructor(dbName?: string, options?: IDatabaseOptions)
 
     /**
      * Execute the given SQL statement(s).
      *
      * @param sql - The SQL statement(s) that will run.
      */
-    exec(sql: string): void;
+    exec(sql: string): void
 
     /**
      * Create a prepared statement, to run SQL queries.
      *
      * @param sql - The SQL query that will run.
      */
-    prepare(sql: string): IStatement;
+    prepare(sql: string): IStatement
 
     /**
      * Wrap the given function so it runs in a [transaction](https://sqlite.org/lang_transaction.html).
@@ -3557,13 +3557,13 @@ declare module "tjs:sqlite" {
      *
      * @param fn - The function to be wrapped in a transaction.
      */
-    transaction(fn: Function): ITransaction;
+    transaction(fn: Function): ITransaction
 
     /**
      * Whether the database currently has an open (uncommitted) transaction.
      * Returns `false` if the database is closed.
      */
-    readonly inTransaction: boolean;
+    readonly inTransaction: boolean
 
     /**
      * Closes the database. No further operations can be performed afterwards.
@@ -3572,14 +3572,14 @@ declare module "tjs:sqlite" {
      * Aliased as `Symbol.dispose`, so `using db = new Database(...)`
      * closes the database at scope exit.
      */
-    close(): void;
+    close(): void
 
     /**
      * Load an extension from file
      * @param file location of the shared library
      * @param entrypoint entrypoint, if left empty a guess is made by sqlite
      */
-    loadExtension(file: string, entrypoint?: string): undefined;
+    loadExtension(file: string, entrypoint?: string): undefined
   }
   export interface Database extends Disposable {}
 }
@@ -3602,7 +3602,7 @@ declare module "tjs:sqlite" {
  * @module tjs:utils
  */
 
-declare module "tjs:utils" {
+declare module 'tjs:utils' {
   /**
    * Format any JS value to be well readable.
    *
@@ -3611,7 +3611,7 @@ declare module "tjs:utils" {
   export function inspect(
     value: unknown,
     options?: { depth?: number; colors?: boolean; showHidden?: boolean },
-  ): string;
+  ): string
 
   /**
    * Print format string and insert given values, see https://console.spec.whatwg.org/#formatter
@@ -3619,14 +3619,14 @@ declare module "tjs:utils" {
    *
    * @returns resulting string
    */
-  export function format(format: string, ...args: unknown[]): string;
+  export function format(format: string, ...args: unknown[]): string
 
   /**
    * Format given values to a well readable string.
    *
    * @returns resulting string
    */
-  export function format(...values: unknown[]): string;
+  export function format(...values: unknown[]): string
 }
 
 // ---- uuid.d.ts ---------------------------------------------------
@@ -3648,47 +3648,47 @@ declare module "tjs:utils" {
  * @module tjs:uuid
  */
 
-declare module "tjs:uuid" {
+declare module 'tjs:uuid' {
   // Based on uuid 13.0.0
   // Project: https://github.com/uuidjs/uuid
 
   /** A UUID value, either as a string or a byte array. */
-  export type UUIDTypes<TBuf extends Uint8Array = Uint8Array> = string | TBuf;
+  export type UUIDTypes<TBuf extends Uint8Array = Uint8Array> = string | TBuf
 
   /** Options for v1 UUID generation. */
   export type Version1Options = {
-    node?: Uint8Array;
-    clockseq?: number;
-    random?: Uint8Array;
-    rng?: () => Uint8Array;
-    msecs?: number;
-    nsecs?: number;
-  };
+    node?: Uint8Array
+    clockseq?: number
+    random?: Uint8Array
+    rng?: () => Uint8Array
+    msecs?: number
+    nsecs?: number
+  }
 
   /** Options for v4 UUID generation. */
   export type Version4Options = {
-    random?: Uint8Array;
-    rng?: () => Uint8Array;
-  };
+    random?: Uint8Array
+    rng?: () => Uint8Array
+  }
 
   /** Options for v6 UUID generation (same as v1). */
-  export type Version6Options = Version1Options;
+  export type Version6Options = Version1Options
 
   /** Options for v7 UUID generation. */
   export type Version7Options = {
-    random?: Uint8Array;
-    msecs?: number;
-    seq?: number;
-    rng?: () => Uint8Array;
-  };
+    random?: Uint8Array
+    msecs?: number
+    seq?: number
+    rng?: () => Uint8Array
+  }
 
   /** Generate a v1 (timestamp) UUID. */
-  export function v1(options?: Version1Options, buf?: undefined, offset?: number): string;
+  export function v1(options?: Version1Options, buf?: undefined, offset?: number): string
   export function v1<TBuf extends Uint8Array = Uint8Array>(
     options: Version1Options | undefined,
     buf: TBuf,
     offset?: number,
-  ): TBuf;
+  ): TBuf
 
   /** Generate a v3 (MD5 namespace) UUID. */
   export function v3(
@@ -3696,27 +3696,27 @@ declare module "tjs:uuid" {
     namespace: UUIDTypes,
     buf?: undefined,
     offset?: number,
-  ): string;
+  ): string
   export function v3<TBuf extends Uint8Array = Uint8Array>(
     value: string | Uint8Array,
     namespace: UUIDTypes,
     buf: TBuf,
     offset?: number,
-  ): TBuf;
+  ): TBuf
   export namespace v3 {
     /** DNS namespace UUID. */
-    var DNS: string;
+    var DNS: string
     /** URL namespace UUID. */
-    var URL: string;
+    var URL: string
   }
 
   /** Generate a v4 (random) UUID. */
-  export function v4(options?: Version4Options, buf?: undefined, offset?: number): string;
+  export function v4(options?: Version4Options, buf?: undefined, offset?: number): string
   export function v4<TBuf extends Uint8Array = Uint8Array>(
     options: Version4Options | undefined,
     buf: TBuf,
     offset?: number,
-  ): TBuf;
+  ): TBuf
 
   /** Generate a v5 (SHA-1 namespace) UUID. */
   export function v5(
@@ -3724,61 +3724,61 @@ declare module "tjs:uuid" {
     namespace: UUIDTypes,
     buf?: undefined,
     offset?: number,
-  ): string;
+  ): string
   export function v5<TBuf extends Uint8Array = Uint8Array>(
     value: string | Uint8Array,
     namespace: UUIDTypes,
     buf: TBuf,
     offset?: number,
-  ): TBuf;
+  ): TBuf
   export namespace v5 {
     /** DNS namespace UUID. */
-    var DNS: string;
+    var DNS: string
     /** URL namespace UUID. */
-    var URL: string;
+    var URL: string
   }
 
   /** Generate a v6 (reordered timestamp) UUID. */
-  export function v6(options?: Version6Options, buf?: undefined, offset?: number): string;
+  export function v6(options?: Version6Options, buf?: undefined, offset?: number): string
   export function v6<TBuf extends Uint8Array = Uint8Array>(
     options: Version6Options | undefined,
     buf: TBuf,
     offset?: number,
-  ): TBuf;
+  ): TBuf
 
   /** Generate a v7 (Unix epoch time-based) UUID. */
-  export function v7(options?: Version7Options, buf?: undefined, offset?: number): string;
+  export function v7(options?: Version7Options, buf?: undefined, offset?: number): string
   export function v7<TBuf extends Uint8Array = Uint8Array>(
     options: Version7Options | undefined,
     buf: TBuf,
     offset?: number,
-  ): TBuf;
+  ): TBuf
 
   /** Convert a v1 UUID to a v6 UUID. */
-  export function v1ToV6(uuid: string): string;
-  export function v1ToV6(uuid: Uint8Array): Uint8Array;
+  export function v1ToV6(uuid: string): string
+  export function v1ToV6(uuid: Uint8Array): Uint8Array
 
   /** Convert a v6 UUID to a v1 UUID. */
-  export function v6ToV1(uuid: string): string;
-  export function v6ToV1(uuid: Uint8Array): Uint8Array;
+  export function v6ToV1(uuid: string): string
+  export function v6ToV1(uuid: Uint8Array): Uint8Array
 
   /** Nil UUID: `"00000000-0000-0000-0000-000000000000"`. */
-  export const NIL: string;
+  export const NIL: string
 
   /** Max UUID: `"ffffffff-ffff-ffff-ffff-ffffffffffff"`. */
-  export const MAX: string;
+  export const MAX: string
 
   /** Parse a UUID string into a `Uint8Array`. */
-  export function parse(uuid: string): Uint8Array;
+  export function parse(uuid: string): Uint8Array
 
   /** Convert a UUID byte array to a string. */
-  export function stringify(arr: Uint8Array, offset?: number): string;
+  export function stringify(arr: Uint8Array, offset?: number): string
 
   /** Validate a UUID string. */
-  export function validate(uuid: unknown): boolean;
+  export function validate(uuid: unknown): boolean
 
   /** Get the version number of a UUID string. */
-  export function version(uuid: string): number;
+  export function version(uuid: string): number
 }
 
 // ---- wasi.d.ts ---------------------------------------------------
@@ -3804,18 +3804,18 @@ declare module "tjs:uuid" {
  * @module tjs:wasi
  */
 
-declare module "tjs:wasi" {
-  export type WASIVersion = "wasi_unstable" | "wasi_snapshot_preview1";
+declare module 'tjs:wasi' {
+  export type WASIVersion = 'wasi_unstable' | 'wasi_snapshot_preview1'
 
   export interface WASIOptions {
     /** Required. The WASI version to use. */
-    version: WASIVersion;
+    version: WASIVersion
     /** Command line arguments. */
-    args?: string[];
+    args?: string[]
     /** Environment variables as key-value pairs. */
-    env?: Record<string, string>;
+    env?: Record<string, string>
     /** Pre-opened directories mapping guest paths to host paths. */
-    preopens?: Record<string, string>;
+    preopens?: Record<string, string>
     /**
      * By default, when the WASI application calls `proc_exit()`,
      * {@link WASI.start} returns the exit code rather than terminating the
@@ -3823,38 +3823,38 @@ declare module "tjs:wasi" {
      * instead.
      * @default true
      */
-    returnOnExit?: boolean;
+    returnOnExit?: boolean
     /**
      * The file descriptor used as standard input in the WASI application.
      * On Windows this must be a regular file or standard-stream fd; sockets
      * and pipes are not supported.
      * @default 0
      */
-    stdin?: number;
+    stdin?: number
     /**
      * The file descriptor used as standard output in the WASI application.
      * On Windows this must be a regular file or standard-stream fd; sockets
      * and pipes are not supported.
      * @default 1
      */
-    stdout?: number;
+    stdout?: number
     /**
      * The file descriptor used as standard error in the WASI application.
      * On Windows this must be a regular file or standard-stream fd; sockets
      * and pipes are not supported.
      * @default 2
      */
-    stderr?: number;
+    stderr?: number
   }
 
   export class WASI {
-    constructor(options: WASIOptions);
+    constructor(options: WASIOptions)
 
     /** Object to pass to WebAssembly.Instance importObject. */
-    readonly wasiImport: object;
+    readonly wasiImport: object
 
     /** Returns import object with the appropriate WASI namespace. */
-    getImportObject(): Record<string, object>;
+    getImportObject(): Record<string, object>
 
     /**
      * Start the WASI instance, running its `_start` export.
@@ -3863,8 +3863,8 @@ declare module "tjs:wasi" {
      * return). When `returnOnExit` is `false`, the process is terminated
      * with that code and this function does not return.
      */
-    start(instance: WebAssembly.Instance): number;
+    start(instance: WebAssembly.Instance): number
   }
 
-  export default WASI;
+  export default WASI
 }

@@ -1,5 +1,5 @@
-import { createRootRoute, Link } from "@tanstack/react-router";
-import { RootLayout } from "@/components/RootLayout";
+import { createRootRoute, Link } from '@tanstack/react-router'
+import { RootLayout } from '@/components/RootLayout'
 
 export const Route = createRootRoute({
   component: RootLayout,
@@ -8,4 +8,4 @@ export const Route = createRootRoute({
       Return to systems
     </Link>
   ),
-});
+})

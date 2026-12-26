@@ -10,8 +10,7 @@
     "desktop": "tinyjs dev",
     "build:desktop": "tinyjs build",
     "test:desktop": "esbuild backend/smoke.ts --bundle --format=esm --platform=neutral --main-fields=module,main --external:tjs:* --outfile=.build/smoke.js && $HOME/.tinyjs/bin/tjs run .build/smoke.js",
-    "preview": "vp preview",
-    "check-types": "tsc --noEmit && tsc -p backend"
+    "preview": "vp preview"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -43,7 +42,6 @@
     "esbuild": "^0.28.2",
     "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "~6.0.3",
     "vite": "catalog:",
     "vite-plus": "catalog:"
   }

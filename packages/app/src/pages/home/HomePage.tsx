@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react'
 import {
   Archive,
   ChevronRight,
@@ -9,8 +9,8 @@ import {
   Unlink,
   Layers,
   LoaderCircle,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+} from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import {
   Card,
   CardContent,
@@ -18,43 +18,43 @@ import {
   CardTitle,
   CardDescription,
   CardFooter,
-} from "@/components/ui/card";
-import { Field, FieldLabel, FieldGroup } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { useStore } from "@/helpers/reatom";
-import { library, refresh } from "@/stores/library";
-import { custom } from "@/library";
-import { cn } from "@/lib/utils";
+} from '@/components/ui/card'
+import { Field, FieldLabel, FieldGroup } from '@/components/ui/field'
+import { Input } from '@/components/ui/input'
+import { useStore } from '@/helpers/reatom'
+import { library, refresh } from '@/stores/library'
+import { custom } from '@/library'
+import { cn } from '@/lib/utils'
 
-const desktop = typeof tiny !== "undefined";
+const desktop = typeof tiny !== 'undefined'
 export function HomePage() {
-  const { systems, folders } = useStore(library);
-  const [selected, select] = useState("nes");
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-  const active = systems.find((s) => s.id === selected);
-  const assigned = folders.filter((f) => f.system === selected);
-  const configured = new Set(folders.map((f) => f.system));
+  const { systems, folders } = useStore(library)
+  const [selected, select] = useState('nes')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const active = systems.find((s) => s.id === selected)
+  const assigned = folders.filter((f) => f.system === selected)
+  const configured = new Set(folders.map((f) => f.system))
   useEffect(() => {
-    if (!desktop) return;
-    const update = () => void refresh().catch((e) => setError(String(e)));
-    const off = tiny.api.on("libraryChanged", update);
-    update();
-    return off;
-  }, []);
+    if (!desktop) return
+    const update = () => void refresh().catch((e) => setError(String(e)))
+    const off = tiny.api.on('libraryChanged', update)
+    update()
+    return off
+  }, [])
   async function act(fn: () => Promise<unknown>) {
-    setBusy(true);
-    setError("");
+    setBusy(true)
+    setError('')
     try {
-      await fn();
-      await refresh();
+      await fn()
+      await refresh()
     } catch (e) {
-      setError(String(e));
+      setError(String(e))
     } finally {
-      setBusy(false);
+      setBusy(false)
     }
   }
-  const disabled = busy || !desktop;
+  const disabled = busy || !desktop
   return (
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-3">
@@ -67,8 +67,8 @@ export function HomePage() {
         <Button
           variant="outline"
           onClick={() => {
-            select("");
-            setError("");
+            select('')
+            setError('')
           }}
         >
           <Plus />
@@ -94,7 +94,7 @@ export function HomePage() {
             <section key={String(group)}>
               {systems.some((s) => configured.has(s.id) === group) && (
                 <h2 className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  {group ? "Configured" : "Available"}
+                  {group ? 'Configured' : 'Available'}
                 </h2>
               )}
               {systems
@@ -102,14 +102,14 @@ export function HomePage() {
                 .map((s) => (
                   <button
                     key={s.id}
-                    aria-current={selected === s.id ? "page" : undefined}
+                    aria-current={selected === s.id ? 'page' : undefined}
                     onClick={() => {
-                      select(s.id);
-                      setError("");
+                      select(s.id)
+                      setError('')
                     }}
                     className={cn(
-                      "flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm hover:bg-muted",
-                      selected === s.id && "bg-primary/10 font-semibold text-primary",
+                      'flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm hover:bg-muted',
+                      selected === s.id && 'bg-primary/10 font-semibold text-primary',
                     )}
                   >
                     <span className="break-words min-w-0">{s.name}</span>
@@ -128,13 +128,13 @@ export function HomePage() {
               <CardDescription className="flex flex-wrap gap-2">
                 <Layers className="size-4" />
                 {active.catalogs.length
-                  ? "GameDataBase · downloaded on first use"
-                  : "Filenames only"}
+                  ? 'GameDataBase · downloaded on first use'
+                  : 'Filenames only'}
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-5">
               <div className="flex flex-wrap gap-1.5">
-                {[...new Set([...active.extensions.split(" "), "zip"])].map((x) => (
+                {[...new Set([...active.extensions.split(' '), 'zip'])].map((x) => (
                   <code key={x} className="rounded bg-muted px-2 py-1 text-xs">
                     .{x}
                   </code>
@@ -144,7 +144,7 @@ export function HomePage() {
                 <h3 className="font-semibold">ROM folders</h3>
                 <Button
                   disabled={disabled}
-                  onClick={() => act(() => tiny.api.call("addFolder", { system: selected }))}
+                  onClick={() => act(() => tiny.api.call('addFolder', { system: selected }))}
                 >
                   <FolderPlus />
                   Add folder
@@ -160,9 +160,9 @@ export function HomePage() {
                 </div>
               )}
               {assigned.map((f) => {
-                const running = !["Complete", "Ready", "Needs attention", "Interrupted"].includes(
+                const running = !['Complete', 'Ready', 'Needs attention', 'Interrupted'].includes(
                   f.status,
-                );
+                )
                 return (
                   <section key={f.id} className="flex flex-col gap-3 rounded-lg border p-4 text-sm">
                     <h4 className="flex gap-2 break-all font-medium">
@@ -174,8 +174,8 @@ export function HomePage() {
                       className="flex flex-wrap items-center gap-2 text-muted-foreground"
                     >
                       {running && <LoaderCircle className="size-4 animate-spin" />}
-                      {f.status} · {f.games} games · {f.files} files · {f.unmatched} unmatched ·{" "}
-                      {f.missing} missing {f.pending > 0 && " · " + f.pending + " pending"}
+                      {f.status} · {f.games} games · {f.files} files · {f.unmatched} unmatched ·{' '}
+                      {f.missing} missing {f.pending > 0 && ' · ' + f.pending + ' pending'}
                     </div>
                     {f.error && (
                       <p role="alert" className="whitespace-pre-line break-words text-destructive">
@@ -187,7 +187,7 @@ export function HomePage() {
                         size="sm"
                         variant="secondary"
                         disabled={disabled || running}
-                        onClick={() => act(() => tiny.api.call("rescan", { id: f.id }))}
+                        onClick={() => act(() => tiny.api.call('rescan', { id: f.id }))}
                       >
                         <RefreshCw />
                         Rescan
@@ -200,12 +200,12 @@ export function HomePage() {
                           act(async () => {
                             if (
                               await tiny.dialog.confirm(
-                                "Remove folder?",
+                                'Remove folder?',
                                 f.path +
-                                  " will be removed from this library. Files will stay on disk.",
+                                  ' will be removed from this library. Files will stay on disk.',
                               )
                             )
-                              await tiny.api.call("removeFolder", { id: f.id });
+                              await tiny.api.call('removeFolder', { id: f.id })
                           })
                         }
                       >
@@ -214,7 +214,7 @@ export function HomePage() {
                       </Button>
                     </div>
                   </section>
-                );
+                )
               })}
             </CardContent>
             <CardFooter>
@@ -234,13 +234,13 @@ export function HomePage() {
             <CardContent>
               <form
                 onSubmit={(event) => {
-                  event.preventDefault();
-                  const form = new FormData(event.currentTarget);
+                  event.preventDefault()
+                  const form = new FormData(event.currentTarget)
                   void act(async () => {
-                    const data = custom(String(form.get("name")), String(form.get("extensions")));
-                    const id: string = await tiny.api.call("createSystem", data);
-                    select(id);
-                  });
+                    const data = custom(String(form.get('name')), String(form.get('extensions')))
+                    const id: string = await tiny.api.call('createSystem', data)
+                    select(id)
+                  })
                 }}
               >
                 <FieldGroup>
@@ -261,7 +261,7 @@ export function HomePage() {
                     <Button type="submit" disabled={disabled}>
                       Create system
                     </Button>
-                    <Button type="button" variant="ghost" onClick={() => select("nes")}>
+                    <Button type="button" variant="ghost" onClick={() => select('nes')}>
                       Cancel
                     </Button>
                   </div>
@@ -272,7 +272,7 @@ export function HomePage() {
         )}
       </div>
       <footer className="text-xs text-muted-foreground">
-        Metadata from{" "}
+        Metadata from{' '}
         <a
           className="underline"
           href="https://github.com/PigSaint/GameDataBase"
@@ -280,8 +280,8 @@ export function HomePage() {
           rel="noreferrer"
         >
           GameDataBase
-        </a>{" "}
-        © 2024 by PigSaint ·{" "}
+        </a>{' '}
+        © 2024 by PigSaint ·{' '}
         <a
           className="underline"
           href="https://creativecommons.org/licenses/by/4.0/"
@@ -289,9 +289,9 @@ export function HomePage() {
           rel="noreferrer"
         >
           CC BY 4.0
-        </a>{" "}
+        </a>{' '}
         · Normalized for local matching
       </footer>
     </div>
-  );
+  )
 }

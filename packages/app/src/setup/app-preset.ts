@@ -1,1 +1,1 @@
-import "./reatom";
+import './reatom'
