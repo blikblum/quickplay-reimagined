@@ -1,3 +1,5 @@
+import { checkViews, checkPagination } from './views.smoke'
+import { Views } from './views'
 import { LibraryDB } from './library'
 import { rows } from './catalog'
 import {
@@ -91,8 +93,8 @@ const versionData =
   csv.split('\n')[0] +
   '\n' +
   [
-    'Akumajō Densetsu,=,=,=,akumajoudensetsu,Japan,1989,Konami,Konami,#lang:ja,,,aa,',
-    'Castlevania III,=,=,=,akumajoudensetsu,USA,1990,Konami,Konami,#lang:en,,,bb,',
+    'Akumajō Densetsu,=,=,=,akumajoudensetsu,Japan,1989,Konami,Konami,#lang:ja #genre:action:rpg,,,aa,',
+    'Castlevania III,=,=,=,akumajoudensetsu,USA,1990,Konami,Konami,#lang:en #genre:action:rpg,,,bb,',
     'Castlevania III,=,=,=,akumajoudensetsu,USA,2009,Konami,Konami,#lang:en #rerelease,,,cc,',
   ]
     .join('\n')
@@ -113,11 +115,21 @@ check(
   summary.games === 1 && summary.versions === 2 && summary.copies === 3 && summary.langs === 2,
   'regional releases and copies',
 )
+checkViews(db, system, check)
+checkPagination()
 db.db.close()
 const reopened = new LibraryDB(path + '/test.sqlite')
 check(reopened.list().folders.length === 6, 'restart')
 check(reopened.all('pragma foreign_key_check').length === 0, 'foreign keys')
+check(new Views(reopened).list().active !== 'system', 'restore view')
+// Recreate the v2 schema with the populated library and upgrade offline.
+reopened.db.exec(
+  'drop table version_fields; drop table version_info; drop index sources_version;drop table preferences; drop table saved_views;alter table systems drop column category;pragma user_version=2',
+)
 reopened.db.close()
+const upgraded = new LibraryDB(path + '/test.sqlite')
+checkViews(upgraded, system, check)
+upgraded.db.close()
 
 // A failed first download must not make files disappear or require re-adding the folder.
 let attempts = 0

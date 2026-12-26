@@ -1,3 +1,4 @@
+import { categories } from '@/views'
 import { useEffect, useState } from 'react'
 import {
   Archive,
@@ -22,13 +23,14 @@ import {
 import { Field, FieldLabel, FieldGroup } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { useStore } from '@/helpers/reatom'
-import { library, refresh } from '@/stores/library'
+import { library, refresh, generation } from '@/stores/library'
 import { custom } from '@/library'
 import { cn } from '@/lib/utils'
 
 const desktop = typeof tiny !== 'undefined'
 export function HomePage() {
   const { systems, folders } = useStore(library)
+  const revision = useStore(generation)
   const [selected, select] = useState('nes')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -38,10 +40,8 @@ export function HomePage() {
   useEffect(() => {
     if (!desktop) return
     const update = () => void refresh().catch((e) => setError(String(e)))
-    const off = tiny.api.on('libraryChanged', update)
     update()
-    return off
-  }, [])
+  }, [revision])
   async function act(fn: () => Promise<unknown>) {
     setBusy(true)
     setError('')
@@ -56,7 +56,7 @@ export function HomePage() {
   }
   const disabled = busy || !desktop
   return (
-    <div className="flex flex-col gap-5">
+    <div className="mx-auto max-w-6xl px-6 py-7 flex flex-col gap-5">
       <div className="flex items-center justify-between gap-3">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Systems</h1>
@@ -133,6 +133,24 @@ export function HomePage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-5">
+              {!active.catalogs.length && (
+                <label className="text-sm">
+                  View category{' '}
+                  <select
+                    className="rounded-md border p-2"
+                    disabled={disabled}
+                    value={active.category}
+                    onChange={(event) => {
+                      const category = event.target.value
+                      void act(() => tiny.api.call('classify', { id: selected, category }))
+                    }}
+                  >
+                    {categories.map((c) => (
+                      <option key={c}>{c}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
               <div className="flex flex-wrap gap-1.5">
                 {[...new Set([...active.extensions.split(' '), 'zip'])].map((x) => (
                   <code key={x} className="rounded bg-muted px-2 py-1 text-xs">

@@ -7,3 +7,9 @@ export async function refresh() {
   const state: Library = await tiny.api.call('listSystems', {})
   if (request === current) library.set(state)
 }
+export const generation = atom(0, 'generation')
+export const resultsGeneration = atom(0, 'resultsGeneration')
+export function invalidate(progress = false) {
+  if (!progress) resultsGeneration.set(resultsGeneration() + 1)
+  generation.set(generation() + 1)
+}

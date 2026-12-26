@@ -1,3 +1,5 @@
+import { Views } from './views'
+import type { BrowseRequest } from '../src/views'
 import { LibraryDB } from './library'
 let ready: Promise<LibraryDB> | undefined
 function library(app: TinyApp) {
@@ -14,7 +16,7 @@ function schedule(db: LibraryDB, id: number, app: TinyApp) {
   db.run("update folders set status='Queued' where id=?", id)
   const notify = () => app.push('libraryChanged', {})
   queue = queue
-    .then(() => db.scan(id, notify))
+    .then(() => db.scan(id, () => app.push('libraryChanged', { progress: true })))
     .catch((e) => {
       db.run("update folders set status='Needs attention',error=? where id=?", String(e), id)
     })
@@ -24,6 +26,18 @@ function schedule(db: LibraryDB, id: number, app: TinyApp) {
     })
 }
 export const api = {
+  async viewState(_: unknown, app: TinyApp) {
+    return new Views(await library(app)).list()
+  },
+  async browse(data: BrowseRequest, app: TinyApp) {
+    return new Views(await library(app)).browse(data)
+  },
+  async changeView(data: Parameters<Views['change']>[0], app: TinyApp) {
+    new Views(await library(app)).change(data)
+  },
+  async classify(data: Parameters<Views['classify']>[0], app: TinyApp) {
+    new Views(await library(app)).classify(data)
+  },
   async listSystems(_: unknown, app: TinyApp) {
     return (await library(app)).list()
   },

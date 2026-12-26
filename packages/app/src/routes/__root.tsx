@@ -5,7 +5,7 @@ export const Route = createRootRoute({
   component: RootLayout,
   notFoundComponent: () => (
     <Link className="px-6 underline" to="/">
-      Return to systems
+      Return to library
     </Link>
   ),
 })

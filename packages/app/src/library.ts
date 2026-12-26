@@ -1,9 +1,11 @@
+import type { Category } from './views'
 export type System = {
   id: string
   name: string
   extensions: string
   catalogs: string[]
   arcade?: boolean
+  category?: Category
 }
 export type Folder = {
   id: number

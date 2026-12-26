@@ -1,3 +1,4 @@
+import { migrateViews, indexVersion } from './views'
 import { Database } from 'tjs:sqlite'
 import { custom, presets, type Folder, type System } from '../src/library'
 import { title, rows, indexCatalog, identify, type Release } from './catalog'
@@ -45,15 +46,16 @@ export class LibraryDB {
     const db = (this.db = new Database(path))
     db.exec('PRAGMA foreign_keys=ON')
     const version = this.all('pragma user_version')[0].user_version
-    if (version > 2) throw Error('This library requires a newer Quickplay version')
+    if (version > 3) throw Error('This library requires a newer Quickplay version')
     db.transaction(() => {
       if (version < 1) db.exec(schema)
       if (version < 2) db.exec(indexes)
+      if (version < 3) migrateViews(this)
     })()
     db.transaction(() => {
       for (const s of presets)
         this.run(
-          'insert into systems values(?,?,?) on conflict(id) do update set extensions=excluded.extensions',
+          'insert into systems(id,name,extensions) values(?,?,?) on conflict(id) do update set extensions=excluded.extensions',
           s.id,
           s.name,
           s.extensions,
@@ -98,7 +100,7 @@ from folders d left join files f on f.folder=d.id left join game_sources s on s.
     if (this.all('select 1 from systems where name=?', c.name).length)
       throw Error('A system with this name already exists.')
     const id = crypto.randomUUID()
-    this.run('insert into systems values(?,?,?)', id, c.name, c.extensions)
+    this.run('insert into systems(id,name,extensions) values(?,?,?)', id, c.name, c.extensions)
     return id
   }
   async add(system: string, path: string) {
@@ -111,6 +113,10 @@ from folders d left join files f on f.folder=d.id left join game_sources s on s.
   }
   saveCatalog(source: string, csv: string, data: Release[]) {
     this.db.transaction(() => {
+      const affected = this.all(
+        'select distinct v.id from game_versions v join games g on g.id=v.game join releases r on r.game=g.identity where r.catalog=? and exists(select 1 from game_sources where version=v.id)',
+        source,
+      )
       this.run(
         'insert into catalogs values(?,?) on conflict(source) do update set data=excluded.data',
         source,
@@ -135,6 +141,7 @@ from folders d left join files f on f.folder=d.id left join game_sources s on s.
           for (const part of g.slice(7).split(':'))
             this.run('insert into genres values(?,?)', r.id, part)
       }
+      for (const { id } of affected) indexVersion(this, id)
     })()
   }
   async catalog(source: string) {
@@ -335,5 +342,6 @@ on conflict(game,identity) do update set details=excluded.details,region=exclude
       Number(f.incomplete || f.parts.some((p) => p.incomplete)),
       JSON.stringify(info),
     )
+    indexVersion(this, version)
   }
 }

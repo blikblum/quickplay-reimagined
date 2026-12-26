@@ -9,6 +9,7 @@
     "check": "vp check",
     "desktop": "tinyjs dev",
     "build:desktop": "tinyjs build",
+    "test": "vp test",
     "test:desktop": "esbuild backend/smoke.ts --bundle --format=esm --platform=neutral --main-fields=module,main --external:tjs:* --outfile=.build/smoke.js && $HOME/.tinyjs/bin/tjs run .build/smoke.js",
     "preview": "vp preview"
   },
